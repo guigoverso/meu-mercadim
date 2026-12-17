@@ -41,7 +41,7 @@ const repos = useRepositories(); // null until signed in
 void repos?.purchases.setItem(purchase.id, item, { budgetAlertLevel });
 ```
 
-The interfaces (ports) are in `src/domain/repositories.ts`. A test can implement them in memory.
+The interfaces (ports) are in `src/domain/repositories.ts`. Tests use `createInMemoryRepositories()` from `src/data/testing/in-memory-repositories.ts` and put it in the session store (`useSessionStore.setState({ status: 'signedIn', repositories })`); see `src/features/list/list-screen.test.tsx`.
 
 | Repository  | Methods                                                                                                                                           |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

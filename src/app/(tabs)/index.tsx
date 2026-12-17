@@ -1,5 +1,3 @@
-import { Placeholder } from '@/features/placeholder';
+import { ListScreen } from '@/features/list/list-screen';
 
-export default function ListScreen() {
-  return <Placeholder name="T02 List" />;
-}
+export default ListScreen;

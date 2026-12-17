@@ -11,6 +11,8 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // The entry field sits right above the keyboard on the List tab (design §13).
+        tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: colors.primaryStrong,
         tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: {

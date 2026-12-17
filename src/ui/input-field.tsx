@@ -8,6 +8,8 @@ import { colors, layout, MAX_FONT_SCALE, radii, spacing, stateColors, typography
 export type InputFieldProps = Omit<TextInputProps, 'style'> & {
   /** Shown above the field with an icon, and announced (§7, §14). */
   errorMessage?: string;
+  /** Error border without the built-in message, when the caller renders its own (e.g. rich text). */
+  isInvalid?: boolean;
   /** Hint shown below the field (e.g. the entry-line pattern). */
   hint?: string;
   /** Slot on the right, e.g. a send `IconButton`. */
@@ -32,6 +34,7 @@ export function inputBorder(state: InputFieldState): { borderColor: string; bord
 /** 48 dp text field shell with error and trailing slots (§7). */
 export function InputField({
   errorMessage,
+  isInvalid = false,
   hint,
   trailing,
   onFocus,
@@ -40,7 +43,8 @@ export function InputField({
   ...inputProps
 }: InputFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
-  const state: InputFieldState = errorMessage ? 'error' : isFocused ? 'focused' : 'idle';
+  const state: InputFieldState =
+    errorMessage || isInvalid ? 'error' : isFocused ? 'focused' : 'idle';
 
   return (
     <View style={styles.container}>
