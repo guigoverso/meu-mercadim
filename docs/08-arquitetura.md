@@ -101,7 +101,7 @@ flowchart TB
 | `domain/` | Regras de negócio e cálculos. Define as **interfaces** dos repositórios (portas) | `parseEntryLine`, `toEntryLine`, `normalizeName`, `lineTotalCents`, `nextBudgetAlertLevel`, `moodFor`, `startPurchase` (máquina de estados), `nearestPlace`, `periodRange`, `spendingStats` |
 | `data/` | Implementa as interfaces com Firestore e Expo; converte documentos ↔ entidades | `FirestorePurchaseRepository`, `FirestorePlaceRepository`, `AuthService`, `LocationService` |
 | `ui/` | Design system: tokens do [guia de estilos](design/README.md), componentes base, mascote | `tokens.ts`, `Button`, `Sheet`, `Popup`, `Mascot`, `WatercolorShape` |
-| `i18n/` | Traduções e formatação via `Intl` | `pt-BR.json`, `en.json`, `formatMoney`, `formatMeasure` |
+| `i18n/` | Traduções e formatação via `Intl` | `locales/pt-BR/list.json`, `formatMoney`, `formatMeasure` |
 | `features/` | Telas e lógica de interface de cada área | `list/`, `purchase/`, `places/`, `history/`, `dashboard/`, `settings/`, `auth/` |
 | `app/` | Rotas e layout de navegação | `(tabs)/index.tsx`, `(tabs)/history.tsx`, `purchase/[id].tsx` |
 
@@ -139,7 +139,7 @@ meu-mercadim/
 │  │  ├─ components/
 │  │  └─ illustrations/        # mascote e cenas (Skia)
 │  └─ i18n/
-│     ├─ locales/{pt-BR,en}.json
+│     ├─ locales/{pt-BR,en}/   # um JSON por funcionalidade (list.json, settings.json…)
 │     └─ format.ts
 ├─ firebase/
 │  ├─ firestore.rules

@@ -83,7 +83,8 @@ Verificado pela regra `no-restricted-imports` do ESLint.
 
 - Formato: `feature.contexto.elemento`, em inglês e `camelCase`: `list.empty.title`, `entryLine.errors.INVALID_PRICE`.
 - Plurais pelo i18next: `list.unpricedCount_one`, `list.unpricedCount_other`.
-- Os dois arquivos sempre com as mesmas chaves (teste I18N-04).
+- Um arquivo por funcionalidade e idioma: `i18n/locales/pt-BR/list.json` ([plano §4.3](11-plano-de-desenvolvimento.md)).
+- Os dois idiomas sempre com as mesmas chaves (teste I18N-04).
 
 ---
 

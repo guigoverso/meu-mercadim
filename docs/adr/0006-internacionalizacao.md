@@ -23,4 +23,6 @@ A interface tem pt-BR e en (RNF02), com troca na hora (RF40) e o idioma do siste
 
 - ✅ Biblioteca mais usada no ecossistema; plurais e interpolação prontos.
 - ⚠️ **Risco:** o motor Hermes tem `Intl`, mas o suporte a `Intl.RelativeTimeFormat` e `DateTimeFormat.formatRange` precisa ser **verificado** na configuração do projeto. Se faltar, entram *polyfills* do FormatJS só para essas APIs.
-- ✅ Um teste automatizado garante que os dois JSON têm as mesmas chaves.
+- ✅ Um teste automatizado garante que os dois idiomas têm as mesmas chaves.
+
+> **Nota (2026-12-17):** as traduções ficam **divididas por funcionalidade** (`locales/<idioma>/<feature>.json`), para evitar conflitos entre worktrees paralelas ([plano de desenvolvimento §4.3](../11-plano-de-desenvolvimento.md#43-arquivos-compartilhados-fontes-de-conflito)). A decisão de biblioteca não muda.

@@ -43,7 +43,7 @@ The product and engineering documentation is written in **Portuguese**:
 |---|---|
 | [Vision](docs/01-visao.md) · [Requirements](docs/02-requisitos.md) · [User stories](docs/03-historias.md) · [Glossary](docs/04-glossario.md) | What and why |
 | [Domain model](docs/05-dominio.md) · [Use cases](docs/06-casos-de-uso.md) · [Screens](docs/07-telas.md) | Behaviour |
-| [Architecture](docs/08-arquitetura.md) · [ADRs](docs/adr/README.md) · [Test plan](docs/09-plano-de-testes.md) | How |
+| [Architecture](docs/08-arquitetura.md) · [ADRs](docs/adr/README.md) · [Test plan](docs/09-plano-de-testes.md) · [Development plan](docs/11-plano-de-desenvolvimento.md) | How |
 | [Style guide](docs/design/README.md) · [Visual preview](docs/design/preview.html) · [Code guide](docs/10-guia-de-codigo.md) | Look and conventions |
 
 ## Roadmap

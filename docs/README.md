@@ -12,6 +12,7 @@
 | 08 | [Arquitetura](08-arquitetura.md) | Stack, C4, camadas, pastas, fluxos, segurança, offline | ✅ Rascunho |
 | 09 | [Plano de testes](09-plano-de-testes.md) | Estratégia, 148 casos (parser, domínio, regras, interface, E2E, manual), definição de pronto | ✅ Rascunho |
 | 10 | [Guia de código](10-guia-de-codigo.md) | Idioma, nomes, TypeScript, camadas, React, i18n, Git (branches, commits, PRs, issues) | ✅ Rascunho |
+| 11 | [Plano de desenvolvimento](11-plano-de-desenvolvimento.md) | Grafo de dependências das issues, ondas em paralelo, regras para worktrees | ✅ Rascunho |
 | — | [`design/`](design/README.md) | Guia de estilos: tokens, mascote, componentes, voz e tom, formatação, ícones, movimento, layout, acessibilidade + [prévia visual](design/preview.html) | ✅ Rascunho |
 | — | [`adr/`](adr/README.md) | Registros de decisões técnicas | ✅ 9 aceitos |
 
@@ -24,7 +25,7 @@
 5. ~~Arquitetura (08)~~ ✅ ADRs 0002–0008 aceitos
 6. ~~Plano de testes (09)~~ ✅ ADR 0009 aceito
 7. **Contas, com o autor:** projeto no Firebase e login Google ativado.
-8. **Repositório:** ~~README, convenções, Git local~~ ✅ · GitHub, issues e milestones (pendente) · lint e CI entram com a criação do projeto Expo
+8. ~~Repositório~~ ✅ GitHub público (MIT), 5 milestones e 33 issues com dependências · lint e CI entram com a criação do projeto Expo (issues da Fase 1)
 
 ## Pontos "A decidir"
 
