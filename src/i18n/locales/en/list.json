@@ -37,7 +37,10 @@
     "noPlace": "No store",
     "openPanel": "Open shopping panel",
     "search": "Search items",
+    "searchPlaceholder": "Search the list",
+    "closeSearch": "Close search",
     "sort": "Filter and sort",
+    "sortActive": "Filter and sort, filter or order active",
     "status": {
       "planned": "Planned list",
       "inProgress": "Shopping in progress",
@@ -60,7 +63,25 @@
   },
   "empty": {
     "noPurchase": "Type your first item or start shopping",
-    "noItems": "Empty list. Type an item in the field below"
+    "noItems": "Empty list. Type an item in the field below",
+    "noResults": "No items found"
+  },
+  "filterSort": {
+    "title": "Filter and sort",
+    "filterTitle": "Show",
+    "sortTitle": "Sort by",
+    "reset": "Back to default",
+    "filters": {
+      "all": "All",
+      "unpriced": "No price",
+      "discounted": "Discounted"
+    },
+    "sorts": {
+      "position": "Entry order",
+      "name": "Name",
+      "price": "Price",
+      "total": "Total"
+    }
   },
   "totalBlock": {
     "noBudget": "No budget · set one",

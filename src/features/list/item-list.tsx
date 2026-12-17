@@ -1,18 +1,21 @@
 import { FlashList } from '@shopify/flash-list';
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { queryItems } from '@/domain/item-query';
 import type { PurchaseItem } from '@/domain/types';
 import { useTranslation } from '@/i18n';
 import { AppText } from '@/ui/app-text';
 import { Mascot } from '@/ui/mascot';
 import { colors, layout, spacing } from '@/ui/tokens';
 
+import { useItemQueryStore } from './item-query-store';
 import { ItemRow } from './item-row';
 
 const EMPTY_MASCOT_SIZE = 96;
 
 type ItemListProps = {
-  /** Items in display order. */
+  /** Every item of the purchase; search, filter and sort from the top line apply here (UC04). */
   items: readonly PurchaseItem[];
   /** `true` when there is no current purchase yet ("Nova lista" state). */
   hasPurchase: boolean;
@@ -22,19 +25,31 @@ type ItemListProps = {
 /** The scrolling part of T02: only the list scrolls, everything else stays fixed (design §13). */
 export function ItemList({ items, hasPurchase, unpricedCount }: ItemListProps) {
   const { t } = useTranslation('list');
+  const search = useItemQueryStore((state) => state.search);
+  const filter = useItemQueryStore((state) => state.filter);
+  const sort = useItemQueryStore((state) => state.sort);
+  const shown = useMemo(
+    () => queryItems(items, { search, filter, sort }),
+    [items, search, filter, sort],
+  );
+  const emptyMessage = !hasPurchase
+    ? t('empty.noPurchase')
+    : items.length === 0
+      ? t('empty.noItems')
+      : t('empty.noResults');
 
   return (
     <FlashList
-      data={items}
+      data={shown}
       keyExtractor={(item) => item.id}
       renderItem={({ item }) => <ItemRow item={item} />}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={items.length === 0 ? styles.emptyContainer : undefined}
+      contentContainerStyle={shown.length === 0 ? styles.emptyContainer : undefined}
       ListEmptyComponent={
         <View style={styles.empty} testID="list-empty">
           <Mascot mood="neutral" size={EMPTY_MASCOT_SIZE} badge={false} />
           <AppText variant="body" color={colors.textSecondary} style={styles.emptyText}>
-            {hasPurchase ? t('empty.noItems') : t('empty.noPurchase')}
+            {emptyMessage}
           </AppText>
         </View>
       }
