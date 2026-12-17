@@ -1,0 +1,24 @@
+{
+  "appName": "Meu Mercadim",
+  "actions": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "close": "Fechar",
+    "retry": "Tentar de novo"
+  },
+  "offline": "Sem internet. Seus itens ficam salvos e sincronizam depois",
+  "units": {
+    "pieces": "{{value}} un."
+  },
+  "time": {
+    "justNow": "agora",
+    "minutes": "{{value}} min",
+    "hours": "{{value}} h",
+    "days_one": "{{value}} dia",
+    "days_other": "{{value}} dias",
+    "ago": "há {{duration}}"
+  }
+}

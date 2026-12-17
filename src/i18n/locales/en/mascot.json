@@ -1,0 +1,10 @@
+{
+  "phrases": {
+    "neutral": "Ready to shop?",
+    "happy": "All under control!",
+    "alert": "Heads up, 80% of the budget",
+    "worried": "We're over budget",
+    "celebrate": "Done, and within budget!",
+    "celebrateNoBudget": "Shopping done!"
+  }
+}
