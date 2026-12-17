@@ -1,7 +1,34 @@
 {
   "title": "Orçamento",
   "edit": "Editar orçamento",
+  "define": "Definir orçamento",
   "remaining": "Restam {{amount}}",
-  "over": "Passou {{amount}}",
-  "used": "Você já usou {{percent}} do orçamento"
+  "over": "Passou {{amount}} do orçamento",
+  "used": "Você já usou {{percent}} do orçamento",
+  "reached": "Você chegou ao limite do orçamento",
+  "sheet": {
+    "label": "Valor do orçamento em reais",
+    "placeholder": "200.00",
+    "hint": "Use ponto nos centavos, ex.: 150.50",
+    "invalid": "Não entendi o valor. Use um número maior que zero, ex.: 150.50",
+    "save": "Salvar",
+    "remove": "Remover orçamento",
+    "resetNote": "Ao mudar o valor, os alertas de 80% e 100% valem de novo",
+    "saveFailed": "Não consegui salvar o orçamento. Tente de novo"
+  },
+  "info": {
+    "title": "Informações da compra",
+    "total": "Total",
+    "budget": "Orçamento",
+    "noBudget": "Sem orçamento",
+    "used": "Usado",
+    "remaining": "Restam",
+    "over": "Passou",
+    "items": "Itens",
+    "unpriced": "Sem preço",
+    "deals": "Em promoção",
+    "savings": "Economia",
+    "mostExpensive": "Maior item",
+    "since": "Desde {{time}} · {{ago}}"
+  }
 }
