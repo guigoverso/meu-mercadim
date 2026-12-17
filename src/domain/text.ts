@@ -1,5 +1,5 @@
 /**
- * Key used to recognize the same product across purchases (RN15):
+ * Key used to recognize the same product across purchases (RN10):
  * lowercase, no accents, trimmed, inner spaces collapsed. `"  Café  Pilão "` → `"cafe pilao"`.
  */
 export function normalizeName(name: string): string {

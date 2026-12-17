@@ -1,6 +1,6 @@
 import { normalizeName } from './text';
 
-describe('normalizeName (RN15)', () => {
+describe('normalizeName (RN10)', () => {
   it.each([
     ['Arroz', 'arroz'],
     ['  Café  Pilão ', 'cafe pilao'],
