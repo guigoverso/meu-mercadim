@@ -4,7 +4,7 @@
 module.exports = {
   preset: 'jest-expo/node',
   // No `<rootDir>` here: on Windows it breaks the glob when the path has a `.dir`.
-  testMatch: ['**/firebase/**/*.test.ts'],
+  testMatch: ['**/*.rules.test.ts'],
   testPathIgnorePatterns: ['/node_modules/'],
   testTimeout: 20000,
 };
