@@ -141,7 +141,7 @@ A tela mais usada do app. Princípios:
 |---|---|
 | Linha do item | Nome e total do item à direita; detalhes embaixo (qtd × preço · medida · preço original). Selo 🏷 se tiver desconto |
 | Tocar no item | Edita: a linha vai para o campo (UC02) |
-| Deslizar o item | Exclui, com "desfazer" (UC03) |
+| Deslizar o item da direita para a esquerda | A linha desliza para a esquerda e revela, à direita, uma área vermelha (`danger`) com a lixeira. Deslizar até o fim exclui; deslizar só um pouco deixa a área aberta, e tocar nela exclui. Deslizar para a direita não faz nada. Depois de excluir aparece "Item removido · Desfazer" (UC03). No leitor de tela, a ação "Excluir" do item faz o mesmo |
 | Segurar e arrastar | Reordena (RF11, Fase 5) |
 | Rodapé da lista | "N itens sem preço", quando houver |
 
@@ -388,7 +388,7 @@ Um toque num exemplo o copia para o campo.
 |---|---|---|
 | "Você quis dizer 10.90?" (`POSSIBLE_DECIMAL_COMMA`) | UC01, UC02 | Corrigir · Salvar assim |
 | Descartar texto não salvo? | UC02 | Cancelar · Descartar |
-| Item excluído · Desfazer (*snackbar*, 5 s) | UC03 | Desfazer |
+| Item removido · Desfazer (*snackbar*, 5 s) | UC03 | Desfazer |
 | Alerta 80% / estourado (*banner* no bloco do total) | UC05 | Fechar |
 | Já existe compra em andamento | UC07, UC08 | Abrir compra em andamento · Fechar |
 | N itens sem preço, finalizar mesmo assim? | UC08 | Voltar · Finalizar |
@@ -422,7 +422,7 @@ Todas desenhadas em código (canvas), no estilo da [identidade visual](01-visao.
 |---|---|
 | 4 abas: Lista, Histórico, Dashboard, Ajustes | Cada uma é um destino independente e usado com frequência |
 | Campo de entrada fixo embaixo, acima do teclado | Alcance do polegar; uso com uma mão |
-| Tocar no item = editar; deslizar = excluir | Os gestos mais comuns ficam com as ações mais comuns |
+| Tocar no item = editar; deslizar da direita para a esquerda = excluir | Os gestos mais comuns ficam com as ações mais comuns |
 | Topo com uma única linha (nome do mercado + busca + filtro); detalhes num painel superior (T16) | A lista ocupa o máximo da tela |
 | Total e valor restante sempre visíveis num bloco de 2 linhas acima do campo de entrada | Mantém o objetivo de controle em tempo real sem ocupar o topo |
 | Demais números da compra num popup (T17), aberto pelo ⓘ ou pelo mascote | A tela mostra só o essencial; o detalhe fica a um toque |

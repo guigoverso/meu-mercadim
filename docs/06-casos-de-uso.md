@@ -201,8 +201,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A(["Usuário exclui o item<br/>(deslizar ou menu)"]) --> B["Remover da lista e recalcular total"]
-    B --> C[/"Snackbar: 'Item excluído · Desfazer' (5 s)"/]
+    A(["Usuário exclui o item<br/>(deslizar da direita para a esquerda<br/>ou ação de acessibilidade)"]) --> B["Remover da lista e recalcular total"]
+    B --> C[/"Snackbar: 'Item removido · Desfazer' (5 s)"/]
     C --> D{"Tocou em Desfazer?"}
     D -- sim --> E["Restaurar item na mesma position"]
     E --> F["Recalcular total"]

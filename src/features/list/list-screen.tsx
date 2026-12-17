@@ -14,6 +14,7 @@ import { ItemList } from './item-list';
 import { TopLine } from './top-line';
 import { TotalBlock } from './total-block';
 import { useAddItem } from './use-add-item';
+import { useRemoveItem } from './use-remove-item';
 
 /**
  * T02 · List (current purchase). Top line, the list filling the screen, and at the base the
@@ -25,6 +26,9 @@ export function ListScreen() {
   const places = usePlaces();
   const [saveFailedMessage, setSaveFailedMessage] = useState<string | null>(null);
   const addItem = useAddItem(current.data, () =>
+    setSaveFailedMessage(t('list:entryLine.saveFailed')),
+  );
+  const removal = useRemoveItem(current.data, () =>
     setSaveFailedMessage(t('list:entryLine.saveFailed')),
   );
   const budgetAlert = useBudgetAlert();
@@ -49,6 +53,7 @@ export function ListScreen() {
               items={purchase ? sortedItems(purchase) : []}
               hasPurchase={purchase !== null}
               unpricedCount={purchase ? unpricedCount(purchase) : 0}
+              onRemoveItem={removal.remove}
             />
           </View>
           <TotalBlock
@@ -70,6 +75,14 @@ export function ListScreen() {
         isVisible={saveFailedMessage !== null}
         message={saveFailedMessage ?? ''}
         onDismiss={() => setSaveFailedMessage(null)}
+      />
+      <Snackbar
+        isVisible={removal.lastRemoved !== null}
+        message={t('list:item.removed')}
+        actionLabel={t('list:item.undo')}
+        onAction={removal.undo}
+        onDismiss={removal.dismiss}
+        testID="remove-snackbar"
       />
     </SafeAreaView>
   );

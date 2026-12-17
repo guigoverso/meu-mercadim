@@ -59,7 +59,10 @@
       "deal": "em promoção",
       "dealReason": "em promoção: {{reason}}",
       "originalPrice": "preço original {{price}}"
-    }
+    },
+    "delete": "Excluir",
+    "removed": "Item removido",
+    "undo": "Desfazer"
   },
   "empty": {
     "noPurchase": "Digite o primeiro item ou inicie uma compra",

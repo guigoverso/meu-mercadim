@@ -272,7 +272,7 @@ Telas renderizadas com **repositórios em memória** (sem Firebase), validando o
 | UI-03 | UC01 | Aviso de vírgula → "Corrigir" mantém o texto; "Salvar assim" salva |
 | UI-04 | UC02 | Tocar no item → linha no campo; confirmar atualiza no mesmo lugar |
 | UI-05 | UC02 | Editar com texto não salvo no campo → pergunta antes de descartar |
-| UI-06 | UC03 | Deslizar → some; "Desfazer" → volta na mesma posição |
+| UI-06 | UC03 | Deslizar da direita para a esquerda (ou ação "Excluir") → some; "Desfazer" → volta na mesma posição |
 | UI-07 | UC04 | Busca sem acento encontra "Feijão"; total não muda com filtro |
 | UI-08 | UC05 | Passar de 80% → banner + mascote atento; passar de 100% → banner + preocupado |
 | UI-09 | T02 | Bloco do total: 2ª linha mostra "Restam", "Passou" ou "Sem orçamento · definir" |
