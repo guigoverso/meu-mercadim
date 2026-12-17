@@ -24,14 +24,14 @@ Classic list apps make you open a form and fill several fields per item, which i
 
 ## Tech stack
 
-| | |
-|---|---|
-| App | React Native · Expo (development build) · Expo Router · TypeScript |
+|         |                                                                                |
+| ------- | ------------------------------------------------------------------------------ |
+| App     | React Native · Expo (development build) · Expo Router · TypeScript             |
 | Backend | Firebase Auth (anonymous → Google) · Cloud Firestore with native offline cache |
-| UI | React Native Skia (watercolor illustrations) · Reanimated · Lucide icons |
-| State | Firestore listeners · Zustand |
-| i18n | i18next · `Intl` |
-| Tests | Jest · fast-check · React Native Testing Library · Firebase Emulator · Maestro |
+| UI      | React Native Skia (watercolor illustrations) · Reanimated · Lucide icons       |
+| State   | Firestore listeners · Zustand                                                  |
+| i18n    | i18next · `Intl`                                                               |
+| Tests   | Jest · fast-check · React Native Testing Library · Firebase Emulator · Maestro |
 
 Every technical choice is recorded as an [Architecture Decision Record](docs/adr/README.md).
 
@@ -39,23 +39,23 @@ Every technical choice is recorded as an [Architecture Decision Record](docs/adr
 
 The product and engineering documentation is written in **Portuguese**:
 
-| | |
-|---|---|
-| [Vision](docs/01-visao.md) · [Requirements](docs/02-requisitos.md) · [User stories](docs/03-historias.md) · [Glossary](docs/04-glossario.md) | What and why |
-| [Domain model](docs/05-dominio.md) · [Use cases](docs/06-casos-de-uso.md) · [Screens](docs/07-telas.md) | Behaviour |
-| [Architecture](docs/08-arquitetura.md) · [ADRs](docs/adr/README.md) · [Test plan](docs/09-plano-de-testes.md) · [Development plan](docs/11-plano-de-desenvolvimento.md) | How |
-| [Style guide](docs/design/README.md) · [Visual preview](docs/design/preview.html) · [Code guide](docs/10-guia-de-codigo.md) | Look and conventions |
+|                                                                                                                                                                         |                      |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| [Vision](docs/01-visao.md) · [Requirements](docs/02-requisitos.md) · [User stories](docs/03-historias.md) · [Glossary](docs/04-glossario.md)                            | What and why         |
+| [Domain model](docs/05-dominio.md) · [Use cases](docs/06-casos-de-uso.md) · [Screens](docs/07-telas.md)                                                                 | Behaviour            |
+| [Architecture](docs/08-arquitetura.md) · [ADRs](docs/adr/README.md) · [Test plan](docs/09-plano-de-testes.md) · [Development plan](docs/11-plano-de-desenvolvimento.md) | How                  |
+| [Style guide](docs/design/README.md) · [Visual preview](docs/design/preview.html) · [Code guide](docs/10-guia-de-codigo.md)                                             | Look and conventions |
 
 ## Roadmap
 
-| Phase | Scope |
-|---|---|
-| 0 | Documentation and design ✅ |
-| 1 | Line parser, list, totals, budget, i18n, Firestore offline with anonymous auth |
-| 2 | Google sign-in (linking the anonymous account) |
-| 3 | Purchase lifecycle, places with GPS, history calendar |
-| 4 | Dashboard and price comparison |
-| 5 | Extra insights, polish, release build |
+| Phase | Scope                                                                          |
+| ----- | ------------------------------------------------------------------------------ |
+| 0     | Documentation and design ✅                                                    |
+| 1     | Line parser, list, totals, budget, i18n, Firestore offline with anonymous auth |
+| 2     | Google sign-in (linking the anonymous account)                                 |
+| 3     | Purchase lifecycle, places with GPS, history calendar                          |
+| 4     | Dashboard and price comparison                                                 |
+| 5     | Extra insights, polish, release build                                          |
 
 ---
 

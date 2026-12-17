@@ -28,7 +28,10 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="dashboard"
-        options={{ title: t('dashboard'), tabBarIcon: ({ color }) => <ChartColumn color={color} /> }}
+        options={{
+          title: t('dashboard'),
+          tabBarIcon: ({ color }) => <ChartColumn color={color} />,
+        }}
       />
       <Tabs.Screen
         name="settings"
