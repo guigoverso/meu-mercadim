@@ -6,7 +6,7 @@ Import from `@/data` only. Features never touch `@react-native-firebase/*` direc
 
 ## Session
 
-`startSession()` runs once in `src/app/_layout.tsx`. It restores the persisted Firebase Auth user or signs in anonymously (ADR 0008).
+`startSession()` runs once, through `useStartSession()` (`src/features/session`) in the root layout. It restores the persisted Firebase Auth user or signs in anonymously (ADR 0008).
 
 ```tsx
 import { retrySignIn, useSession } from '@/data';
@@ -21,13 +21,13 @@ const { status, uid, isAnonymous, error } = useSession();
 
 Every hook returns `{ data, isLoading, hasPendingWrites, error }`. `data` is `undefined` until the first snapshot. The first snapshot comes from the local cache, so it is usually immediate. `hasPendingWrites` drives the ☁ / ☁↑ sync indicator. Listeners are cancelled on unmount.
 
-| Hook | `data` |
-|---|---|
-| `useCurrentPurchase()` | `Purchase \| null`: the purchase in progress, else the newest planned one |
-| `usePurchase(id)` | `Purchase \| null` |
-| `useCompletedPurchases({ start, end })` | `readonly Purchase[]` with `startedAt` in `[start, end)`, newest first |
-| `usePlaces()` | `readonly Place[]` sorted by name |
-| `usePreferences()` | `UserPreferences` (defaults if never saved) |
+| Hook                                    | `data`                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------- |
+| `useCurrentPurchase()`                  | `Purchase \| null`: the purchase in progress, else the newest planned one |
+| `usePurchase(id)`                       | `Purchase \| null`                                                        |
+| `useCompletedPurchases({ start, end })` | `readonly Purchase[]` with `startedAt` in `[start, end)`, newest first    |
+| `usePlaces()`                           | `readonly Place[]` sorted by name                                         |
+| `usePreferences()`                      | `UserPreferences` (defaults if never saved)                               |
 
 `useSubscription(key, subscribe)` builds new hooks the same way.
 
@@ -43,11 +43,11 @@ void repos?.purchases.setItem(purchase.id, item, { budgetAlertLevel });
 
 The interfaces (ports) are in `src/domain/repositories.ts`. A test can implement them in memory.
 
-| Repository | Methods |
-|---|---|
+| Repository  | Methods                                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `purchases` | `newId()`, `save(purchase)` (create or replace), `update(id, patch)`, `setItem(id, item, patch?)`, `removeItem(id, itemId, patch?)`, `remove(id)` |
-| `places` | `newId()`, `save(place)`, `remove(id)` |
-| `user` | `savePreferences(preferences)` |
+| `places`    | `newId()`, `save(place)`, `remove(id)`                                                                                                            |
+| `user`      | `savePreferences(preferences)`                                                                                                                    |
 
 - **IDs are generated on the device:** `repos.purchases.newId()`, `repos.places.newId()`, and `newItemId()` (UUID) for items. All of them work offline.
 - **Domain first:** build the new entity with the pure functions in `src/domain` (validation, state machine, budget alert), then pass the result to a repository. Repositories only map and store data.
@@ -56,13 +56,13 @@ The interfaces (ports) are in `src/domain/repositories.ts`. A test can implement
 
 ## Files
 
-| File | Role |
-|---|---|
-| `firebase/app.ts` | Firestore with its persistent cache (100 MB), Auth, optional emulator |
-| `firebase/converters.ts` | Pure document ⇄ entity mapping: Timestamp ⇄ Date, defaults for bad data (unit-tested) |
-| `repositories/firestore-repositories.ts` | Firestore implementations of the ports |
-| `session.ts` | Zustand auth store, `startSession`, `retrySignIn` |
-| `hooks.ts` | Subscription hooks |
+| File                                     | Role                                                                                  |
+| ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| `firebase/app.ts`                        | Firestore with its persistent cache (100 MB), Auth, optional emulator                 |
+| `firebase/converters.ts`                 | Pure document ⇄ entity mapping: Timestamp ⇄ Date, defaults for bad data (unit-tested) |
+| `repositories/firestore-repositories.ts` | Firestore implementations of the ports                                                |
+| `session.ts`                             | Zustand auth store, `startSession`, `retrySignIn`                                     |
+| `hooks.ts`                               | Subscription hooks                                                                    |
 
 ## Local emulator
 
