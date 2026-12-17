@@ -2,10 +2,7 @@ import { Tabs } from 'expo-router';
 import { ChartColumn, CalendarDays, Settings, ShoppingCart } from 'lucide-react-native';
 
 import { useTranslation } from '@/i18n';
-
-// TODO(#6): colors from ui/tokens.
-const ACTIVE = '#9A5A61';
-const INACTIVE = '#6B5E59';
+import { colors, layout, typography } from '@/ui/tokens';
 
 export default function TabsLayout() {
   const { t } = useTranslation('tabs');
@@ -14,8 +11,15 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: ACTIVE,
-        tabBarInactiveTintColor: INACTIVE,
+        tabBarActiveTintColor: colors.primaryStrong,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          minHeight: layout.tabBarHeight,
+        },
+        tabBarLabelStyle: typography.label,
+        sceneStyle: { backgroundColor: colors.background },
       }}
     >
       <Tabs.Screen
