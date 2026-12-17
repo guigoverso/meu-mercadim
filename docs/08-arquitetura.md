@@ -311,6 +311,30 @@ service cloud.firestore {
 | CI | GitHub Actions: *typecheck*, lint e testes a cada *push*/PR |
 | Erros em produção | Fora do escopo por enquanto. Candidato na Fase 5: Firebase Crashlytics |
 
+### 8.1 Build Android no Windows (máquina de desenvolvimento)
+
+Passos que se mostraram necessários para o *development build* local:
+
+| Item | Configuração |
+|---|---|
+| Java | `JAVA_HOME` = JDK do Android Studio (`C:\Program Files\Android\Android Studio\jbr`). O `java` do sistema (1.8) é antigo demais |
+| Android SDK | `ANDROID_HOME` = `%LOCALAPPDATA%\Android\Sdk` |
+| Caminhos longos | `LongPathsEnabled = 1` no Windows e `git config --global core.longpaths true` |
+| CMake/ninja | O CMake 3.22.1 padrão traz o ninja 1.10, que falha com caminhos longos no C++ (Reanimated, Skia, Screens). Instalar o `cmake/3.31.6` no SDK (ninja 1.12) e, **depois de cada `expo prebuild`**, apontar `cmake.dir=<SDK>\\cmake\\3.31.6` no `android/local.properties` |
+| Kotlin | 2.4.0, exigido pelo React Native Firebase; definido no `app.config.ts` via `expo-build-properties` |
+| Metro | `metro.config.js` ignora `.claude/` (worktrees das sessões paralelas, cada uma com o próprio `node_modules`), `android/`, `ios/` e `docs/`; sem isso o Metro trava indexando |
+| Onde compilar | Pela pasta principal do repositório. Worktrees ficam em caminhos mais fundos; com o CMake novo devem funcionar, mas não foram testadas |
+
+Comandos (Git Bash), a partir da raiz:
+
+```bash
+npx expo prebuild --platform android --clean
+printf 'sdk.dir=%s\ncmake.dir=%s\\cmake\\3.31.6\n' "$SDK" "$SDK" > android/local.properties   # SDK com barras duplas
+(cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=x86_64)
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+npx expo start --dev-client
+```
+
 ---
 
 ## 9. Requisitos não funcionais × arquitetura
