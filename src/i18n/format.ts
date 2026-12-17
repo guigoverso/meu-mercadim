@@ -100,7 +100,11 @@ export function formatMeasure(measure: Measure, locale: Language): string {
 }
 
 /** Price per measure unit: `5000, kg` → `R$ 50,00/kg`. */
-export function formatPricePerUnit(cents: Cents, unit: Exclude<MeasureUnit, 'un'>, locale: Language): string {
+export function formatPricePerUnit(
+  cents: Cents,
+  unit: Exclude<MeasureUnit, 'un'>,
+  locale: Language,
+): string {
   return `${formatMoney(cents, locale)}/${UNIT_SYMBOLS[unit]}`;
 }
 

@@ -43,7 +43,13 @@ describe('translation files', () => {
   it('both languages have the same feature files', () => {
     expect(readdirSync(join(LOCALES_DIR, 'en')).sort()).toEqual(features);
     expect(features).toEqual(
-      expect.arrayContaining(['budget.json', 'common.json', 'list.json', 'mascot.json', 'tabs.json']),
+      expect.arrayContaining([
+        'budget.json',
+        'common.json',
+        'list.json',
+        'mascot.json',
+        'tabs.json',
+      ]),
     );
   });
 
@@ -56,10 +62,12 @@ describe('translation files', () => {
     for (const language of LANGUAGES) {
       const tree = readFeature(language, file);
       const empty = keysOf(tree).filter((key) => {
-        const value = key.split('.').reduce<string | Tree | undefined>(
-          (node, part) => (typeof node === 'object' ? node[part] : undefined),
-          tree,
-        );
+        const value = key
+          .split('.')
+          .reduce<string | Tree | undefined>(
+            (node, part) => (typeof node === 'object' ? node[part] : undefined),
+            tree,
+          );
         return typeof value !== 'string' || value.trim() === '';
       });
       expect(empty).toEqual([]);
@@ -77,15 +85,18 @@ describe('entry-line messages (RN07)', () => {
     }
   });
 
-  it.each(LANGUAGES)('I18N-05: the POSSIBLE_DECIMAL_COMMA warning has a message in %s', (language) => {
-    const text = i18n.getFixedT(language, 'list')('entryLine.warnings.POSSIBLE_DECIMAL_COMMA', {
-      suggestion: '10.90',
-      price: 'R$ 10,00',
-      measure: '90 kg',
-    });
-    expect(text).toContain('10.90');
-    expect(text).toContain('90 kg');
-  });
+  it.each(LANGUAGES)(
+    'I18N-05: the POSSIBLE_DECIMAL_COMMA warning has a message in %s',
+    (language) => {
+      const text = i18n.getFixedT(language, 'list')('entryLine.warnings.POSSIBLE_DECIMAL_COMMA', {
+        suggestion: '10.90',
+        price: 'R$ 10,00',
+        measure: '90 kg',
+      });
+      expect(text).toContain('10.90');
+      expect(text).toContain('90 kg');
+    },
+  );
 });
 
 describe('language', () => {
