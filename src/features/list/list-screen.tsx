@@ -8,6 +8,7 @@ import { useTranslation } from '@/i18n';
 import { Snackbar } from '@/ui/snackbar';
 import { colors, layout } from '@/ui/tokens';
 
+import { BudgetAlertBanner, useBudgetAlert } from './budget-alert-banner';
 import { EntryField } from './entry-field';
 import { ItemList } from './item-list';
 import { TopLine } from './top-line';
@@ -19,11 +20,14 @@ import { useAddItem } from './use-add-item';
  * total block and the entry field, which rise with the keyboard (design §13).
  */
 export function ListScreen() {
-  const { t } = useTranslation('list');
+  const { t } = useTranslation(['list', 'budget']);
   const current = useCurrentPurchase();
   const places = usePlaces();
-  const [hasSaveFailed, setHasSaveFailed] = useState(false);
-  const addItem = useAddItem(current.data, () => setHasSaveFailed(true));
+  const [saveFailedMessage, setSaveFailedMessage] = useState<string | null>(null);
+  const addItem = useAddItem(current.data, () =>
+    setSaveFailedMessage(t('list:entryLine.saveFailed')),
+  );
+  const budgetAlert = useBudgetAlert();
 
   const purchase = current.data ?? null;
   const placeName =
@@ -47,14 +51,25 @@ export function ListScreen() {
               unpricedCount={purchase ? unpricedCount(purchase) : 0}
             />
           </View>
-          <TotalBlock purchase={purchase} />
-          <EntryField onAdd={(draft) => addItem(draft).ok} />
+          <TotalBlock
+            purchase={current.data}
+            onBudgetAlert={budgetAlert.show}
+            onWriteError={() => setSaveFailedMessage(t('budget:sheet.saveFailed'))}
+          />
+          <EntryField
+            onAdd={(draft) => {
+              const result = addItem(draft);
+              if (result.ok) budgetAlert.show(result.alert);
+              return result.ok;
+            }}
+          />
         </View>
       </KeyboardAvoidingView>
+      <BudgetAlertBanner state={budgetAlert} purchase={purchase} />
       <Snackbar
-        isVisible={hasSaveFailed}
-        message={t('entryLine.saveFailed')}
-        onDismiss={() => setHasSaveFailed(false)}
+        isVisible={saveFailedMessage !== null}
+        message={saveFailedMessage ?? ''}
+        onDismiss={() => setSaveFailedMessage(null)}
       />
     </SafeAreaView>
   );

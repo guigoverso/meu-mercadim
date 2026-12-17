@@ -288,7 +288,7 @@ describe('T02 total block', () => {
     await submit('carne, 1, 112.30');
 
     expect(plain(String(screen.getByTestId('total-balance').props.children))).toBe(
-      'Passou R$ 12,30',
+      'Passou R$ 12,30 do orçamento',
     );
   });
 });

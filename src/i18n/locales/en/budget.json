@@ -1,7 +1,34 @@
 {
   "title": "Budget",
   "edit": "Edit budget",
+  "define": "Set budget",
   "remaining": "{{amount}} left",
-  "over": "{{amount}} over",
-  "used": "You've used {{percent}} of the budget"
+  "over": "{{amount}} over budget",
+  "used": "You've used {{percent}} of the budget",
+  "reached": "You've reached the budget",
+  "sheet": {
+    "label": "Budget amount in reais",
+    "placeholder": "200.00",
+    "hint": "Use a dot for cents, e.g. 150.50",
+    "invalid": "I couldn't read the amount. Use a number above zero, e.g. 150.50",
+    "save": "Save",
+    "remove": "Remove budget",
+    "resetNote": "Changing the amount turns the 80% and 100% alerts back on",
+    "saveFailed": "I couldn't save the budget. Try again"
+  },
+  "info": {
+    "title": "Shopping info",
+    "total": "Total",
+    "budget": "Budget",
+    "noBudget": "No budget",
+    "used": "Used",
+    "remaining": "Left",
+    "over": "Over by",
+    "items": "Items",
+    "unpriced": "No price",
+    "deals": "On deal",
+    "savings": "Savings",
+    "mostExpensive": "Priciest item",
+    "since": "Since {{time}} · {{ago}}"
+  }
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -55,7 +55,12 @@ export function Sheet({
       statusBarTranslucent
       navigationBarTranslucent
     >
-      <View style={[styles.root, isBottom ? styles.alignBottom : styles.alignTop]} testID={testID}>
+      {/* Padding keeps a focused field in a bottom sheet above the keyboard (edge-to-edge). */}
+      <KeyboardAvoidingView
+        behavior={isBottom ? 'padding' : undefined}
+        style={[styles.root, isBottom ? styles.alignBottom : styles.alignTop]}
+        testID={testID}
+      >
         <Animated.View style={[StyleSheet.absoluteFill, styles.scrim, scrimStyle]}>
           <Pressable
             style={StyleSheet.absoluteFill}
@@ -87,7 +92,7 @@ export function Sheet({
           {children}
           {isBottom ? null : <View style={styles.handle} />}
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
