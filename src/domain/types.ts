@@ -83,3 +83,15 @@ export type UserPreferences = {
 };
 
 export const DEFAULT_PREFERENCES: UserPreferences = { language: null, weekStartsOn: 1 };
+
+/**
+ * What the entry-line parser produces (#8) and the purchase domain consumes (#9)
+ * to create or update a `PurchaseItem`.
+ */
+export type ItemDraft = {
+  readonly name: string;
+  readonly quantity: number;
+  readonly unitPriceCents: Cents | null;
+  readonly discount: Discount | null;
+  readonly measure: Measure | null;
+};
