@@ -48,6 +48,7 @@ describe('translation files', () => {
         'common.json',
         'list.json',
         'mascot.json',
+        'settings.json',
         'tabs.json',
       ]),
     );
