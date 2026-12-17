@@ -59,7 +59,10 @@
       "deal": "on sale",
       "dealReason": "on sale: {{reason}}",
       "originalPrice": "original price {{price}}"
-    }
+    },
+    "delete": "Delete",
+    "removed": "Item removed",
+    "undo": "Undo"
   },
   "empty": {
     "noPurchase": "Type your first item or start shopping",

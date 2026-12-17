@@ -8,49 +8,65 @@ import { Chip } from '@/ui/chip';
 import { colors, layout, spacing } from '@/ui/tokens';
 
 import { itemText } from './item-text';
+import { SwipeToDelete } from './swipe-to-delete';
 
 const ITEM_MIN_HEIGHT = 60;
 
 type ItemRowProps = {
   item: PurchaseItem;
+  /** UC03: swipe right to left, the revealed area or the "Excluir" accessibility action. */
+  onRemove: (itemId: string) => void;
 };
 
 /** One item of the list (T02, design §7): name and total, then quantity × price · size. */
-export function ItemRow({ item }: ItemRowProps) {
+export function ItemRow({ item, onRemove }: ItemRowProps) {
   const { t } = useTranslation('list');
   const lang = useLanguage();
   const text = itemText(item, t, lang);
 
+  const remove = () => onRemove(item.id);
+
   return (
-    <View
-      style={styles.row}
-      accessible
-      accessibilityLabel={text.accessibilityLabel}
-      testID={`item-${item.id}`}
+    <SwipeToDelete
+      onDelete={remove}
+      deleteLabel={t('item.delete')}
+      testID={`item-${item.id}-swipe`}
     >
-      <View style={styles.main}>
-        <View style={styles.nameLine}>
-          <AppText variant="body" style={styles.name}>
-            {text.name}
+      <View
+        style={styles.row}
+        accessible
+        accessibilityLabel={text.accessibilityLabel}
+        // Gestures have an alternative (design §14).
+        accessibilityActions={[{ name: 'delete', label: t('item.delete') }]}
+        onAccessibilityAction={(event) => {
+          if (event.nativeEvent.actionName === 'delete') remove();
+        }}
+        testID={`item-${item.id}`}
+      >
+        <View style={styles.main}>
+          <View style={styles.nameLine}>
+            <AppText variant="body" style={styles.name}>
+              {text.name}
+            </AppText>
+            {text.dealLabel === null ? null : (
+              <Chip label={text.dealLabel} icon={Tag} tone="deal" testID={`item-${item.id}-deal`} />
+            )}
+          </View>
+          <AppText variant="caption" color={colors.textSecondary}>
+            {text.details}
           </AppText>
-          {text.dealLabel === null ? null : (
-            <Chip label={text.dealLabel} icon={Tag} tone="deal" testID={`item-${item.id}-deal`} />
-          )}
         </View>
-        <AppText variant="caption" color={colors.textSecondary}>
-          {text.details}
-        </AppText>
+        {text.total === null ? (
+          <AppText variant="caption" color={colors.textSecondary} style={styles.noPrice}>
+            {t('item.noPrice')}
+          </AppText>
+        ) : (
+          <AppText variant="bodyStrong" isNumeric>
+            {text.total}
+          </AppText>
+        )}
       </View>
-      {text.total === null ? (
-        <AppText variant="caption" color={colors.textSecondary} style={styles.noPrice}>
-          {t('item.noPrice')}
-        </AppText>
-      ) : (
-        <AppText variant="bodyStrong" isNumeric>
-          {text.total}
-        </AppText>
-      )}
-    </View>
+    </SwipeToDelete>
   );
 }
 

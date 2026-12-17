@@ -20,10 +20,12 @@ type ItemListProps = {
   /** `true` when there is no current purchase yet ("Nova lista" state). */
   hasPurchase: boolean;
   unpricedCount: number;
+  /** UC03: delete an item (undo is handled by the screen). */
+  onRemoveItem: (itemId: string) => void;
 };
 
 /** The scrolling part of T02: only the list scrolls, everything else stays fixed (design §13). */
-export function ItemList({ items, hasPurchase, unpricedCount }: ItemListProps) {
+export function ItemList({ items, hasPurchase, unpricedCount, onRemoveItem }: ItemListProps) {
   const { t } = useTranslation('list');
   const search = useItemQueryStore((state) => state.search);
   const filter = useItemQueryStore((state) => state.filter);
@@ -42,7 +44,7 @@ export function ItemList({ items, hasPurchase, unpricedCount }: ItemListProps) {
     <FlashList
       data={shown}
       keyExtractor={(item) => item.id}
-      renderItem={({ item }) => <ItemRow item={item} />}
+      renderItem={({ item }) => <ItemRow item={item} onRemove={onRemoveItem} />}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={shown.length === 0 ? styles.emptyContainer : undefined}
       ListEmptyComponent={

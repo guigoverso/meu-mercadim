@@ -382,7 +382,7 @@ Complementa o RNF09 (contraste AA, rótulos, toque ≥ 48 dp).
 - **Ordem de foco:**
   - Lista: linha do topo → itens → bloco do total → campo → botões.
   - Popups e painéis prendem o foco até fechar.
-- **Gestos têm alternativa:** deslizar para excluir também existe como ação no menu de acessibilidade do item; arrastar para reordenar tem as ações "mover para cima/baixo".
+- **Gestos têm alternativa:** deslizar da direita para a esquerda para excluir também existe como ação no menu de acessibilidade do item; arrastar para reordenar tem as ações "mover para cima/baixo".
 - Testar com **TalkBack** e com fonte do sistema em 1,3× antes de cada entrega de fase.
 
 ---

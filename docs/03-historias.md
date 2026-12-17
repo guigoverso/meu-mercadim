@@ -43,7 +43,7 @@ Cada história aponta para os requisitos ([02-requisitos.md](02-requisitos.md)) 
 **Como** comprador, **quero** remover um item, **para** desfazer algo que devolvi à prateleira.
 *Requisitos: RF07 · Fase 1*
 
-- **Dado** um item na lista, **quando** o excluo, **então** ele some, o total é recalculado e aparece a opção "desfazer" por alguns segundos.
+- **Dado** um item na lista, **quando** o excluo deslizando da direita para a esquerda (ou pela ação "Excluir" do leitor de tela), **então** ele some, o total é recalculado e aparece a opção "desfazer" por alguns segundos.
 - **Dado** que toquei em "desfazer", **então** o item volta na mesma posição.
 
 ### US06 · Buscar, filtrar e ordenar
