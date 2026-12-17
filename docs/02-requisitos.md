@@ -113,10 +113,10 @@
 nome[, quantidade[, preço[*[(motivo[, preço original])]][, medida]]]
 ```
 
-- Os campos são separados por vírgula, **exceto vírgulas dentro de parênteses**.
+- Os campos são separados por vírgula, **exceto vírgulas dentro de parênteses**. Um `)` sem `(` aberto é texto comum.
 - Espaços nas pontas de cada campo são ignorados.
 - Um campo vazio (`arroz, , 10.90`) ou ausente usa o valor padrão.
-- Máximo de 4 campos.
+- Máximo de 4 campos, contados como foram digitados: `arroz, 1, 5.90, 1kg,` tem 5 campos (o quinto vazio) e gera `TOO_MANY_FIELDS`.
 - O separador decimal é sempre `.`.
 - **Números** são só dígitos com, opcionalmente, um ponto decimal: sem sinal, sem notação científica (`1e3`) e sem separador de milhar.
 - Espaços em volta de `*` e `(` são ignorados: `5.90 * (promo)` = `5.90*(promo)`.
@@ -125,6 +125,7 @@ nome[, quantidade[, preço[*[(motivo[, preço original])]][, medida]]]
 
 ### RN02 · Nome
 - Obrigatório, não pode ser vazio.
+- Espaços seguidos dentro do nome viram um só (`Arroz  Tio JOÃO` → `Arroz Tio JOÃO`).
 - Texto livre. Um `*` no nome é lido como parte do nome (`pão* integral`).
 
 ### RN03 · Quantidade
@@ -145,6 +146,9 @@ nome[, quantidade[, preço[*[(motivo[, preço original])]][, medida]]]
   - se o conteúdo inteiro for só um número, ele é o preço original, sem motivo;
   - em qualquer outro caso, o conteúdo inteiro é o motivo.
 - O preço original precisa ser **maior** que o preço pago.
+- Se o trecho depois da última vírgula for um número com mais de 2 casas decimais (`7.999`), é um preço original inválido: `INVALID_PRICE`.
+- Qualquer texto depois do `*` que não seja um único grupo `( … )` (`5.90*promo`, `5.90*(a)x`, `5.90**`) gera `INVALID_PRICE`.
+- Dentro do campo de preço, os erros são verificados nesta ordem: parênteses antes do `*` (`PARENS_WITHOUT_DISCOUNT`) → texto inválido depois do `*` (`INVALID_PRICE`) → `*` sem preço (`DISCOUNT_WITHOUT_PRICE`) → preço inválido (`INVALID_PRICE`) → preço original (`INVALID_PRICE`, `ORIGINAL_PRICE_NOT_HIGHER`).
 - `*` sem preço é erro.
 
 ### RN06 · Medida
