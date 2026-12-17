@@ -47,3 +47,11 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Expo template extras
+.kotlin/
+*.orig.*
+*.key
+*.pem
+.metro-health-check*
+*.tsbuildinfo
