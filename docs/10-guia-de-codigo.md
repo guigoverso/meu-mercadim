@@ -62,7 +62,7 @@ Os termos do domínio seguem o [glossário](04-glossario.md): `Purchase`, `Purch
 | `features/` | Todas acima | Outra `feature` diretamente (compartilhe via `ui/` ou `domain/`) |
 | `app/` (rotas) | `features/` | Lógica própria: a rota só monta a tela da feature |
 
-Verificado pela regra `no-restricted-imports` do ESLint.
+Verificado pela regra `no-restricted-imports` do ESLint (`eslint.config.js`), tanto pelo alias `@/` quanto por caminhos relativos (`../data/…`). A regra entre *features* vale para o alias `@/features/<outra>`.
 
 ---
 
@@ -106,6 +106,8 @@ Verificado pela regra `no-restricted-imports` do ESLint.
 - vírgula final em listas de várias linhas.
 
 Finais de linha **LF** (definido em `.gitattributes` e `.editorconfig`).
+
+`npm run format` formata o projeto; `npm run format:check` só verifica (roda no CI). A pasta `docs/` fica fora do Prettier (`.prettierignore`). O ESLint usa `eslint-config-prettier`, então não há regras de estilo em conflito com o Prettier.
 
 ---
 

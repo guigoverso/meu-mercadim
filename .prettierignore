@@ -1,0 +1,4 @@
+# Product docs are prose in Portuguese, formatted by hand
+docs/
+package-lock.json
+.claude/
