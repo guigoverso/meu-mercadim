@@ -1,5 +1,7 @@
 # Meu Mercadim
 
+[![CI](https://github.com/guigoverso/meu-mercadim/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/guigoverso/meu-mercadim/actions/workflows/ci.yml)
+
 > A grocery list you fill **while you shop**: type one line per item and the app keeps the running total, your budget and your spending history.
 
 **Status:** planning complete · implementation starting (Phase 1)
