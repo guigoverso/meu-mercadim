@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Mercadim · Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --background: #FBF6EF; --surface: #FFFFFF; --surface-muted: #F4ECE3; --border: #E8DCD0;
+    --text: #2E2523; --text-secondary: #6B5E59; --text-muted: #8C7F79;
+    --primary: #C48B8F; --primary-strong: #9A5A61; --peach: #F4B393;
+    --sky: #DCE9F5; --sky-deep: #B9D3EC; --lavender: #CDB8E3;
+    --ok: #9CC5A1; --ok-text: #3D7348; --alert: #F2C35B; --alert-text: #85570A;
+    --danger: #EE8B84; --danger-text: #A93A3A; --neutral: #B9C4CC;
+    --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+    --shadow-soft: 0 4px 16px rgba(46,37,35,.08); --shadow-raised: 0 8px 28px rgba(46,37,35,.14);
+    --font-display: 'Nunito', system-ui, sans-serif; --font-body: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--text); font: 400 16px/1.45 var(--font-body); }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+  .hero { position: relative; height: 260px; overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .content { position: relative; max-width: 1120px; margin: 0 auto; padding: 56px 32px; display: flex; align-items: center; gap: 24px; }
+  .hero h1 { font-size: 44px; font-weight: 800; }
+  .hero p { margin: 6px 0 0; color: var(--text-secondary); font-size: 18px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 8px 32px 80px; }
+  section { margin-top: 56px; }
+  section > h2 { font-size: 26px; font-weight: 800; }
+  section > p.lead { color: var(--text-secondary); margin: 4px 0 20px; max-width: 70ch; }
+  .grid { display: grid; gap: 16px; }
+
+  /* palette */
+  .swatches { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .swatch { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-soft); overflow: hidden; }
+  .swatch .chip { height: 72px; }
+  .swatch .meta { padding: 10px 12px; font-size: 13px; }
+  .swatch .meta b { display: block; font-weight: 600; }
+  .swatch .meta span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .group-title { font: 700 16px var(--font-display); margin: 20px 0 10px; }
+
+  /* type */
+  .type-row { display: grid; grid-template-columns: 170px 1fr; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .type-row code { font-size: 12px; color: var(--text-secondary); }
+
+  /* mascot */
+  .moods { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .mood { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-soft); padding: 12px 12px 16px; text-align: center; }
+  .mood canvas { width: 156px; height: 156px; }
+  .mood b { display: block; font: 700 16px var(--font-display); }
+  .mood span { font-size: 13px; color: var(--text-secondary); }
+
+  /* phones */
+  .phones { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .phone-wrap { text-align: center; }
+  .phone-wrap > b { display: block; margin-top: 12px; font: 700 15px var(--font-display); }
+  .phone-wrap > span { font-size: 13px; color: var(--text-secondary); }
+  .phone { position: relative; width: 340px; height: 720px; border-radius: 40px; background: var(--background); box-shadow: 0 0 0 10px #fff, 0 0 0 11px var(--border), var(--shadow-raised); overflow: hidden; display: flex; flex-direction: column; text-align: left; }
+  .statusbar { height: 34px; padding: 10px 22px 0; display: flex; justify-content: space-between; font: 600 13px var(--font-body); flex: none; }
+  .icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* T02 */
+  .topline { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; flex: none; border-bottom: 1px solid var(--border); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(156,197,161,.3); flex: none; }
+  .market { font: 700 19px var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topline .spacer { flex: 1; }
+  .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--text); }
+  .list { flex: 1; overflow: hidden; padding: 0 16px; }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+  .item .name { font-size: 16px; display: flex; align-items: center; gap: 6px; }
+  .item .total { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .item .detail { grid-column: 1 / -1; font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .item .detail s { color: var(--text-secondary); }
+  .badge { font: 600 11px var(--font-body); background: rgba(244,179,147,.35); color: var(--text); border-radius: var(--r-sm); padding: 2px 6px; }
+  .unpriced { font-style: italic; color: var(--text-secondary); font-size: 14px; }
+  .list-foot { font-size: 13px; color: var(--text-secondary); padding: 10px 0; }
+  .dock { flex: none; background: var(--surface); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -4px 16px rgba(46,37,35,.06); padding: 10px 16px 10px; }
+  .totalrow { display: grid; grid-template-columns: 34px auto 1fr 28px; align-items: center; gap: 8px; }
+  .totalrow canvas { width: 34px; height: 34px; }
+  .amount { font: 700 21px var(--font-body); font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; border-radius: 999px; background: var(--ok); }
+  .bar-wrap { display: grid; gap: 3px; }
+  .bar-wrap small { font-size: 11px; color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+  .remain { margin: 2px 0 8px 42px; font-size: 13px; color: var(--ok-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .info-btn { color: var(--text-secondary); display: grid; place-items: center; }
+  .inputrow { display: grid; grid-template-columns: 1fr 36px 40px; gap: 6px; align-items: center; }
+  .input { height: 46px; border: 2px solid var(--primary); border-radius: var(--r-md); padding: 0 12px; display: flex; align-items: center; color: var(--text-muted); font-size: 15px; background: var(--surface); }
+  .send { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-strong); color: #fff; display: grid; place-items: center; }
+  .tabbar { flex: none; height: 62px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); }
+  .tab { display: grid; place-items: center; align-content: center; gap: 2px; font: 600 11px var(--font-body); color: var(--text-secondary); }
+  .tab.active { color: var(--primary-strong); }
+
+  /* T17 popup */
+  .dim { position: absolute; inset: 0; background: rgba(46,37,35,.4); display: grid; place-items: center; padding: 22px; }
+  .popup { width: 100%; background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-raised); padding: 14px 20px 20px; text-align: center; }
+  .popup .close { text-align: right; color: var(--text-secondary); }
+  .popup canvas { width: 128px; height: 128px; margin-top: -8px; }
+  .popup .phrase { font: 700 17px var(--font-display); margin-bottom: 10px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; text-align: left; font-size: 14px; padding: 12px 0; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+  .kv dt { color: var(--text-secondary); }
+  .kv dd { margin: 0; text-align: right; font-weight: 600; }
+  .kv dd.ok { color: var(--ok-text); }
+  .popup .meta { font-size: 13px; color: var(--text-secondary); border-top: 1px solid var(--border); padding-top: 10px; }
+
+  /* buttons */
+  .btn { height: 48px; border-radius: 999px; border: 0; padding: 0 24px; font: 600 16px var(--font-body); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn.primary { background: var(--primary-strong); color: #fff; }
+  .btn.secondary { background: var(--surface-muted); color: var(--text); }
+  .btn.block { width: 100%; }
+
+  /* T01 */
+  .welcome { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .welcome > canvas.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .welcome .body { position: relative; display: flex; flex-direction: column; align-items: center; padding: 64px 28px 28px; height: 100%; }
+  .welcome canvas.big { width: 210px; height: 210px; }
+  .welcome h3 { font-size: 32px; font-weight: 800; margin-top: 8px; }
+  .welcome p { color: var(--text-secondary); margin: 6px 0 0; }
+  .welcome .grow { flex: 1; }
+  .welcome small { display: block; font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+
+  /* components */
+  .components { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-soft); padding: 18px; }
+  .card h3 { font-size: 16px; margin-bottom: 12px; }
+  .stack { display: grid; gap: 10px; }
+  .field-label { font-size: 12px; color: var(--text-secondary); margin-bottom: -4px; }
+  .input.idle { border: 1px solid var(--border); }
+  .input.filled { color: var(--text); }
+  .input.error { border-color: var(--danger-text); color: var(--text); }
+  .error-msg { font-size: 13px; color: var(--danger-text); display: flex; gap: 6px; align-items: flex-start; }
+  .banner { border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; font-weight: 500; }
+  .banner.alert { background: rgba(242,195,91,.45); color: var(--alert-text); }
+  .banner.danger { background: rgba(238,139,132,.4); color: var(--danger-text); }
+  .budget-demo { display: grid; grid-template-columns: 70px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  footer { margin-top: 64px; font-size: 13px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="hero-sky"></canvas>
+  <div class="content">
+    <canvas id="hero-mascot" width="120" height="120" style="width:120px;height:120px"></canvas>
+    <div>
+      <h1>Meu Mercadim</h1>
+      <p>Design · tokens, mascote, telas e componentes</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>Cores</h2>
+  <p class="lead">Pastel nas ilustrações; tons fortes para texto e botões, todos com contraste AA. Verde, âmbar e coral só indicam o estado do orçamento.</p>
+  <div id="palette"></div>
+</section>
+
+<section>
+  <h2>Tipografia</h2>
+  <p class="lead">Nunito para títulos (arredondada, amigável). Inter para texto e números, com algarismos tabulares que alinham os preços.</p>
+  <div>
+    <div class="type-row"><code>display · Nunito 28/800</code><div style="font:800 28px/34px var(--font-display)">Tudo sob controle!</div></div>
+    <div class="type-row"><code>title · Nunito 20/700</code><div style="font:700 20px/26px var(--font-display)">Mercado Bom Preço</div></div>
+    <div class="type-row"><code>subtitle · Nunito 16/700</code><div style="font:700 16px/22px var(--font-display)">Informações da compra</div></div>
+    <div class="type-row"><code>amount · Inter 22/700 tnum</code><div style="font:700 22px/28px var(--font-body);font-variant-numeric:tabular-nums">R$ 145,63</div></div>
+    <div class="type-row"><code>body · Inter 16/400</code><div>arroz, 2, 10.90, 1kg</div></div>
+    <div class="type-row"><code>caption · Inter 13/400</code><div style="font-size:13px;color:var(--text-secondary)">2 × R$ 10,90 · 1 kg</div></div>
+    <div class="type-row"><code>label · Inter 12/600</code><div style="font:600 12px var(--font-body)">Lista · Histórico · Dashboard · Ajustes</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Mascote</h2>
+  <p class="lead">Uma sacolinha de papel kraft que reage ao orçamento. Desenhada em canvas a partir de caminhos SVG com efeito aquarela, o mesmo modelo que será usado no Skia.</p>
+  <div class="grid moods" id="moods"></div>
+</section>
+
+<section>
+  <h2>Telas</h2>
+  <p class="lead">Boas-vindas (T01), Lista em andamento (T02) e o popup de informações (T17).</p>
+  <div class="phones">
+
+    <!-- T01 -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="welcome">
+          <canvas class="sky" id="welcome-sky"></canvas>
+          <div class="body">
+            <div class="statusbar" style="position:absolute;top:0;left:0;right:0"><span>9:41</span><span>▮▮ ◔</span></div>
+            <canvas class="big" id="welcome-mascot"></canvas>
+            <h3>Meu Mercadim</h3>
+            <p>A lista que soma enquanto você compra.</p>
+            <div class="grow"></div>
+            <button class="btn primary block">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 12h-4"/></svg>
+              Entrar com Google
+            </button>
+            <small>O primeiro acesso precisa de internet.</small>
+          </div>
+        </div>
+      </div>
+      <b>T01 · Boas-vindas</b><span>céu aquarelado + mascote feliz</span>
+    </div>
+
+    <!-- T02 -->
+    <div class="phone-wrap">
+      <div class="phone" id="t02">
+        <div class="statusbar"><span>9:41</span><span>▮▮ ◔</span></div>
+        <div class="topline">
+          <span class="status-dot" title="Em andamento"></span>
+          <span class="market">Mercado Bom Preço</span>
+          <svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m6 9 6 6 6-6"/></svg>
+          <span class="spacer"></span>
+          <span class="icon-btn"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <span class="icon-btn"><svg class="icon" viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></span>
+        </div>
+        <div class="list">
+          <div class="item"><span class="name">arroz</span><span class="total">R$ 21,80</span><span class="detail">2 × R$ 10,90 · 1 kg</span></div>
+          <div class="item"><span class="name">leite <span class="badge">🏷 promo</span></span><span class="total">R$ 29,94</span><span class="detail">6 × R$ 4,99 · 1 L · era <s>R$ 5,49</s></span></div>
+          <div class="item"><span class="name">carne bovina</span><span class="total">R$ 50,00</span><span class="detail">1 × R$ 50,00 · 1 kg</span></div>
+          <div class="item"><span class="name">café</span><span class="total">R$ 18,90</span><span class="detail">1 × R$ 18,90 · 500 g</span></div>
+          <div class="item"><span class="name">banana</span><span class="total">R$ 7,99</span><span class="detail">1 × R$ 7,99 · 1,2 kg</span></div>
+          <div class="item"><span class="name">pão de forma</span><span class="total">R$ 17,00</span><span class="detail">2 × R$ 8,50</span></div>
+          <div class="item"><span class="name">feijão</span><span class="unpriced">sem preço</span><span class="detail">1 un.</span></div>
+          <div class="list-foot">1 item sem preço</div>
+        </div>
+        <div class="dock">
+          <div class="totalrow">
+            <canvas class="mini-mascot" data-mood="happy"></canvas>
+            <span class="amount">R$ 145,63</span>
+            <span class="bar-wrap"><span class="bar"><i style="width:73%"></i></span><small>73% de R$ 200</small></span>
+            <span class="info-btn"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+          </div>
+          <div class="remain">Restam R$ 54,37</div>
+          <div class="inputrow">
+            <div class="input">arroz, 2, 10.90, 1kg</div>
+            <span class="icon-btn" style="width:36px;color:var(--text-secondary)"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg></span>
+            <span class="send"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+        <div class="tabbar">
+          <span class="tab active"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11L21 8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Lista</span>
+          <span class="tab"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Histórico</span>
+          <span class="tab"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Dashboard</span>
+          <span class="tab"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Ajustes</span>
+        </div>
+      </div>
+      <b>T02 · Lista</b><span>compra em andamento, 73% do orçamento</span>
+    </div>
+
+    <!-- T17 -->
+    <div class="phone-wrap">
+      <div class="phone" id="t17">
+        <div class="dim">
+          <div class="popup">
+            <div class="close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+            <canvas id="popup-mascot"></canvas>
+            <div class="phrase">Tudo sob controle!</div>
+            <dl class="kv">
+              <dt>Total</dt><dd>R$ 145,63</dd>
+              <dt>Orçamento</dt><dd>R$ 200,00</dd>
+              <dt>Usado</dt><dd>73%</dd>
+              <dt>Restam</dt><dd class="ok">R$ 54,37</dd>
+            </dl>
+            <dl class="kv">
+              <dt>Itens</dt><dd>7</dd>
+              <dt>Sem preço</dt><dd>1</dd>
+              <dt>Em promoção</dt><dd>1</dd>
+              <dt>Economia</dt><dd>R$ 3,00</dd>
+              <dt>Maior item</dt><dd>carne bovina · R$ 50,00</dd>
+            </dl>
+            <div class="meta">Desde 10:42 · há 35 min</div>
+            <button class="btn secondary block" style="margin-top:14px">Editar orçamento</button>
+          </div>
+        </div>
+      </div>
+      <b>T17 · Informações da compra</b><span>aberto pelo ⓘ ou pelo mascote</span>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Componentes</h2>
+  <p class="lead">Estados do campo de entrada, barra do orçamento, alertas e botões.</p>
+  <div class="grid components">
+    <div class="card stack">
+      <h3>Campo de entrada</h3>
+      <div class="field-label">Vazio</div>
+      <div class="input idle">arroz, 2, 10.90, 1kg</div>
+      <div class="field-label">Em foco, preenchido</div>
+      <div class="input filled">leite, 6, 4.99*(promo, 5.49), 1l</div>
+      <div class="field-label">Erro (o texto continua no campo)</div>
+      <div class="error-msg">⚠ <span><b>Não entendi a quantidade.</b> Use um número maior que zero<br><span style="color:var(--text-secondary)">nome, quantidade, preço, medida</span></span></div>
+      <div class="input error">arroz, dois</div>
+    </div>
+    <div class="card stack">
+      <h3>Barra do orçamento</h3>
+      <div class="budget-demo"><span>Feliz</span><span class="bar"><i style="width:45%;background:var(--ok)"></i></span><span>45%</span></div>
+      <div class="budget-demo"><span>Atento</span><span class="bar"><i style="width:86%;background:var(--alert)"></i></span><span>86%</span></div>
+      <div class="budget-demo"><span>Preocupado</span><span class="bar"><i style="width:100%;background:var(--danger)"></i></span><span>112%</span></div>
+      <h3 style="margin-top:14px">Alertas</h3>
+      <div class="banner alert">Atenção: você já usou 80% do orçamento.</div>
+      <div class="banner danger">Passou R$ 24,10 do orçamento.</div>
+    </div>
+    <div class="card stack">
+      <h3>Botões</h3>
+      <button class="btn primary">Finalizar compra</button>
+      <button class="btn secondary">Editar orçamento</button>
+      <h3 style="margin-top:14px">Selos</h3>
+      <div><span class="badge">🏷 promo</span> &nbsp; <span class="unpriced">sem preço</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>Prévia de design · as ilustrações são geradas por <code>illustrations.js</code> (Canvas 2D), espelhando o modelo do React Native Skia (ADR 0001).</footer>
+</main>
+
+<script src="illustrations.js"></script>
+<script>
+(function () {
+  const art = MMArt.createArt({
+    createCanvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
+    Path2D: window.Path2D,
+  });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function setup(canvas, w, h) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    return ctx;
+  }
+  function mascot(canvas, size, mood, opts) {
+    const ctx = setup(canvas, size, size);
+    art.drawMascot(ctx, size, mood, opts);
+  }
+  function sky(canvas, opts) {
+    const r = canvas.getBoundingClientRect();
+    const ctx = setup(canvas, r.width, r.height);
+    art.drawSky(ctx, r.width, r.height, opts);
+  }
+
+  // palette
+  const palette = [
+    ['Base', [['background', '#FBF6EF'], ['surface', '#FFFFFF'], ['surfaceMuted', '#F4ECE3'], ['border', '#E8DCD0'], ['text', '#2E2523'], ['textSecondary', '#6B5E59'], ['textMuted', '#8C7F79']]],
+    ['Marca', [['primary', '#C48B8F'], ['primaryStrong', '#9A5A61'], ['peach', '#F4B393'], ['sky', '#DCE9F5'], ['skyDeep', '#B9D3EC'], ['lavender', '#CDB8E3']]],
+    ['Estado do orçamento', [['ok', '#9CC5A1'], ['okText', '#3D7348'], ['alert', '#F2C35B'], ['alertText', '#85570A'], ['danger', '#EE8B84'], ['dangerText', '#A93A3A'], ['neutral', '#B9C4CC']]],
+  ];
+  const pal = document.getElementById('palette');
+  palette.forEach(([title, items]) => {
+    const h = document.createElement('div'); h.className = 'group-title'; h.textContent = title; pal.appendChild(h);
+    const g = document.createElement('div'); g.className = 'grid swatches';
+    items.forEach(([name, hex]) => {
+      g.insertAdjacentHTML('beforeend', `<div class="swatch"><div class="chip" style="background:${hex};${hex === '#FFFFFF' ? 'border-bottom:1px solid var(--border)' : ''}"></div><div class="meta"><b>${name}</b><span>${hex}</span></div></div>`);
+    });
+    pal.appendChild(g);
+  });
+
+  // moods
+  const moods = [
+    ['neutral', 'Neutro', 'sem orçamento'],
+    ['happy', 'Feliz', 'uso abaixo de 80%'],
+    ['alert', 'Atento', '80% a 99%'],
+    ['worried', 'Preocupado', '100% ou mais'],
+    ['celebrate', 'Comemorando', 'compra finalizada'],
+  ];
+  const moodsEl = document.getElementById('moods');
+  moods.forEach(([mood, label, desc]) => {
+    const card = document.createElement('div'); card.className = 'mood';
+    const c = document.createElement('canvas'); card.appendChild(c);
+    card.insertAdjacentHTML('beforeend', `<b>${label}</b><span>${desc}</span>`);
+    moodsEl.appendChild(card);
+    mascot(c, 156, mood);
+  });
+
+  function drawAll() {
+    sky(document.getElementById('hero-sky'), { clouds: 5, seed: 11 });
+    sky(document.getElementById('welcome-sky'), { clouds: 3, seed: 5 });
+    mascot(document.getElementById('hero-mascot'), 120, 'happy');
+    mascot(document.getElementById('welcome-mascot'), 210, 'happy');
+    mascot(document.getElementById('popup-mascot'), 128, 'happy');
+    document.querySelectorAll('canvas.mini-mascot').forEach((c) => mascot(c, 34, c.dataset.mood, { aura: false, badge: true }));
+  }
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+
+  // T17 background: a dimmed copy of the T02 list
+  const t17 = document.getElementById('t17');
+  const copy = document.getElementById('t02').cloneNode(true);
+  copy.removeAttribute('id');
+  copy.style.cssText = 'position:absolute;inset:0;box-shadow:none;border-radius:0';
+  t17.insertBefore(copy, t17.firstChild);
+  copy.querySelectorAll('canvas.mini-mascot').forEach((c) => mascot(c, 34, c.dataset.mood, { aura: false, badge: true }));
+})();
+</script>
+</body>
+</html>
