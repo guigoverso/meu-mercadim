@@ -1,0 +1,7 @@
+{
+  "title": "Orçamento",
+  "edit": "Editar orçamento",
+  "remaining": "Restam {{amount}}",
+  "over": "Passou {{amount}}",
+  "used": "Você já usou {{percent}} do orçamento"
+}

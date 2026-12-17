@@ -1,0 +1,10 @@
+{
+  "phrases": {
+    "neutral": "Bora às compras?",
+    "happy": "Tudo sob controle!",
+    "alert": "Atenção, 80% do orçamento",
+    "worried": "Passamos do orçamento",
+    "celebrate": "Compra feita dentro do orçamento!",
+    "celebrateNoBudget": "Compra finalizada!"
+  }
+}

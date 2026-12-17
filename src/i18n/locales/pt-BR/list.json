@@ -1,0 +1,25 @@
+{
+  "title": "Minhas listas",
+  "finish": "Finalizar compra",
+  "unpricedCount_one": "{{count}} item sem preço",
+  "unpricedCount_other": "{{count}} itens sem preço",
+  "entryLine": {
+    "placeholder": "arroz, 2, 5.90, 1kg",
+    "pattern": "nome, quantidade, preço, medida",
+    "errors": {
+      "EMPTY_NAME": "Falta o nome do item. Ex.: `arroz, 2`",
+      "TOO_MANY_FIELDS": "Campos demais. Use no máximo: nome, quantidade, preço, medida",
+      "INVALID_QUANTITY": "Não entendi a quantidade. Use um número maior que zero",
+      "INVALID_PRICE": "Não entendi o preço. Use ponto nos centavos, ex.: `10.90`",
+      "DISCOUNT_WITHOUT_PRICE": "Para marcar promoção, informe o preço antes do `*`",
+      "PARENS_WITHOUT_DISCOUNT": "Os parênteses vêm depois do `*`, ex.: `5.90*(promo)`",
+      "UNCLOSED_PARENS": "Falta fechar o parêntese",
+      "ORIGINAL_PRICE_NOT_HIGHER": "O preço original deve ser maior que o preço pago",
+      "INVALID_MEASURE": "Não entendi a medida. Ex.: `1kg`, `500g`, `2l`",
+      "UNKNOWN_UNIT": "Unidade desconhecida. Use kg, g, l, ml ou un"
+    },
+    "warnings": {
+      "POSSIBLE_DECIMAL_COMMA": "Você quis dizer `{{suggestion}}`? Do jeito que está, fica {{price}} e {{measure}}"
+    }
+  }
+}

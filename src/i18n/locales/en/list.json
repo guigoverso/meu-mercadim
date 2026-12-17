@@ -1,0 +1,25 @@
+{
+  "title": "My lists",
+  "finish": "Finish shopping",
+  "unpricedCount_one": "{{count}} item without a price",
+  "unpricedCount_other": "{{count}} items without a price",
+  "entryLine": {
+    "placeholder": "rice, 2, 5.90, 1kg",
+    "pattern": "name, quantity, price, size",
+    "errors": {
+      "EMPTY_NAME": "The item name is missing. E.g. `rice, 2`",
+      "TOO_MANY_FIELDS": "Too many fields. Use at most: name, quantity, price, size",
+      "INVALID_QUANTITY": "I couldn't read the quantity. Use a number above zero",
+      "INVALID_PRICE": "I couldn't read the price. Use a dot for cents, e.g. `10.90`",
+      "DISCOUNT_WITHOUT_PRICE": "To mark a deal, add the price before the `*`",
+      "PARENS_WITHOUT_DISCOUNT": "Parentheses go after the `*`, e.g. `5.90*(deal)`",
+      "UNCLOSED_PARENS": "A parenthesis is not closed",
+      "ORIGINAL_PRICE_NOT_HIGHER": "The original price must be higher than the price paid",
+      "INVALID_MEASURE": "I couldn't read the size. E.g. `1kg`, `500g`, `2l`",
+      "UNKNOWN_UNIT": "Unknown unit. Use kg, g, l, ml or un"
+    },
+    "warnings": {
+      "POSSIBLE_DECIMAL_COMMA": "Did you mean `{{suggestion}}`? As typed, it's {{price}} and {{measure}}"
+    }
+  }
+}
