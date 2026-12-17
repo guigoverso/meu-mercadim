@@ -20,6 +20,87 @@
     },
     "warnings": {
       "POSSIBLE_DECIMAL_COMMA": "Did you mean `{{suggestion}}`? As typed, it's {{price}} and {{measure}}"
+    },
+    "label": "New item",
+    "send": "Add item",
+    "help": "Syntax help",
+    "patternHint": "Pattern: {{pattern}}",
+    "saveFailed": "I couldn't save the item. Try again",
+    "warningActions": {
+      "fix": "Fix it",
+      "saveAnyway": "Save as is"
     }
+  },
+  "topLine": {
+    "newList": "New list",
+    "plannedList": "Planned list",
+    "noPlace": "No store",
+    "openPanel": "Open shopping panel",
+    "search": "Search items",
+    "sort": "Filter and sort",
+    "status": {
+      "planned": "Planned list",
+      "inProgress": "Shopping in progress",
+      "pending": "Changes waiting to sync"
+    }
+  },
+  "item": {
+    "deal": "deal",
+    "noPrice": "no price",
+    "unitPrice": "{{quantity}} × {{price}}",
+    "originalPrice": "was {{price}}",
+    "a11y": {
+      "priced": "{{name}}, {{quantity}} at {{price}}",
+      "unpriced": "{{name}}, {{quantity}}, no price",
+      "total": "total {{total}}",
+      "deal": "on sale",
+      "dealReason": "on sale: {{reason}}",
+      "originalPrice": "original price {{price}}"
+    }
+  },
+  "empty": {
+    "noPurchase": "Type your first item or start shopping",
+    "noItems": "Empty list. Type an item in the field below"
+  },
+  "totalBlock": {
+    "noBudget": "No budget · set one",
+    "usage": "{{percent}} of {{budget}}",
+    "info": "Shopping info",
+    "a11y": {
+      "total": "Total {{total}}",
+      "usage": "{{percent}} of the {{budget}} budget"
+    }
+  },
+  "help": {
+    "title": "How to type an item",
+    "copy": "Tap an example to copy it to the field",
+    "examples": {
+      "nameOnly": {
+        "line": "rice",
+        "note": "name only"
+      },
+      "withQuantity": {
+        "line": "rice, 2",
+        "note": "with quantity"
+      },
+      "skipQuantity": {
+        "line": "rice, , 10.90",
+        "note": "skipping the quantity"
+      },
+      "complete": {
+        "line": "rice, 2, 10.90, 1kg",
+        "note": "complete"
+      },
+      "deal": {
+        "line": "rice, 1, 5.90*",
+        "note": "on sale"
+      },
+      "dealDetails": {
+        "line": "rice, 1, 5.90*(buy 3, 7.90)",
+        "note": "deal with reason and original price"
+      }
+    },
+    "decimal": "Decimals with a dot: 10.90",
+    "units": "Size without a unit = kg · units: kg g l ml un"
   }
 }

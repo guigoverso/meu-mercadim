@@ -20,6 +20,87 @@
     },
     "warnings": {
       "POSSIBLE_DECIMAL_COMMA": "Você quis dizer `{{suggestion}}`? Do jeito que está, fica {{price}} e {{measure}}"
+    },
+    "label": "Novo item",
+    "send": "Adicionar item",
+    "help": "Ajuda da sintaxe",
+    "patternHint": "Padrão: {{pattern}}",
+    "saveFailed": "Não consegui salvar o item. Tente de novo",
+    "warningActions": {
+      "fix": "Corrigir",
+      "saveAnyway": "Salvar assim"
     }
+  },
+  "topLine": {
+    "newList": "Nova lista",
+    "plannedList": "Lista planejada",
+    "noPlace": "Sem local",
+    "openPanel": "Abrir painel da compra",
+    "search": "Buscar itens",
+    "sort": "Filtrar e ordenar",
+    "status": {
+      "planned": "Lista planejada",
+      "inProgress": "Compra em andamento",
+      "pending": "Alterações aguardando sincronizar"
+    }
+  },
+  "item": {
+    "deal": "promoção",
+    "noPrice": "sem preço",
+    "unitPrice": "{{quantity}} × {{price}}",
+    "originalPrice": "era {{price}}",
+    "a11y": {
+      "priced": "{{name}}, {{quantity}} de {{price}}",
+      "unpriced": "{{name}}, {{quantity}}, sem preço",
+      "total": "total {{total}}",
+      "deal": "em promoção",
+      "dealReason": "em promoção: {{reason}}",
+      "originalPrice": "preço original {{price}}"
+    }
+  },
+  "empty": {
+    "noPurchase": "Digite o primeiro item ou inicie uma compra",
+    "noItems": "Lista vazia. Digite um item no campo abaixo"
+  },
+  "totalBlock": {
+    "noBudget": "Sem orçamento · definir",
+    "usage": "{{percent}} de {{budget}}",
+    "info": "Informações da compra",
+    "a11y": {
+      "total": "Total {{total}}",
+      "usage": "{{percent}} do orçamento de {{budget}}"
+    }
+  },
+  "help": {
+    "title": "Como digitar um item",
+    "copy": "Toque num exemplo para copiá-lo para o campo",
+    "examples": {
+      "nameOnly": {
+        "line": "arroz",
+        "note": "só o nome"
+      },
+      "withQuantity": {
+        "line": "arroz, 2",
+        "note": "com quantidade"
+      },
+      "skipQuantity": {
+        "line": "arroz, , 10.90",
+        "note": "pulando a quantidade"
+      },
+      "complete": {
+        "line": "arroz, 2, 10.90, 1kg",
+        "note": "completo"
+      },
+      "deal": {
+        "line": "arroz, 1, 5.90*",
+        "note": "em promoção"
+      },
+      "dealDetails": {
+        "line": "arroz, 1, 5.90*(leve 3, 7.90)",
+        "note": "promoção com motivo e preço original"
+      }
+    },
+    "decimal": "Decimal com ponto: 10.90",
+    "units": "Medida sem unidade = kg · unidades: kg g l ml un"
   }
 }
