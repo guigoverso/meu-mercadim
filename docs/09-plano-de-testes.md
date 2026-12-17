@@ -222,6 +222,27 @@ Com **fast-check**, o teste gera milhares de itens aleatórios válidos e verifi
 | I18N-05 | Toda mensagem de erro do parser (RN07) tem tradução nos 2 idiomas | Verdadeiro |
 | I18N-06 | `toEntryLine` com interface em pt-BR | Usa ponto decimal (`10.90`) |
 
+### 3.8 Busca, filtro e ordenação (UC04, RF08–RF10)
+
+Lista base: Feijão 2 × 8,00 · arroz 25,90 em promoção · Açúcar sem preço · banana 6 × 1,00.
+
+| ID | Caso | Esperado |
+|---|---|---|
+| QUERY-01 | Buscar `arroz` | Só "arroz" |
+| QUERY-02 | Buscar `FEIJAO`, `feijão`, `acucar` | Acha "Feijão" e "Açúcar" (ignora maiúsculas e acentos, RN10) |
+| QUERY-03 | Termo no meio do nome (`pil` em "café pilão") | Encontra |
+| QUERY-04 | Busca em branco / sem resultado | Todos os itens / lista vazia |
+| QUERY-05 | Filtro "sem preço" | Só Açúcar |
+| QUERY-06 | Filtro "com desconto" | Só arroz |
+| QUERY-07 | Busca + filtro | Os dois se combinam |
+| QUERY-08 | Ordem "inserção" | Ordem de `position` |
+| QUERY-09 | Ordem "nome" | A→Z sem considerar acentos |
+| QUERY-10 | Ordem "total" | Maior total primeiro; sem preço no fim |
+| QUERY-11 | Ordem "preço" | Maior preço unitário primeiro; sem preço no fim |
+| QUERY-12 | Empates | Mantêm a ordem de inserção |
+| QUERY-13 | Ordenar | Não altera a lista original |
+| QUERY-14 | Filtro ou ordem diferente do padrão | ⇅ fica destacado |
+
 ---
 
 ## 4. Regras de segurança (RNF07)
@@ -320,7 +341,7 @@ Uma história (US) só está pronta quando:
 |---|---|
 | RN01–RN07 (sintaxe) | PARSE-V*, PARSE-W*, PARSE-E*, PARSE-P* |
 | RN08–RN09 (cálculos) | CALC-* |
-| RN10 (identidade do produto) | PARSE-V30, PARSE-P04, STATS-06, UI-07 |
+| RN10 (identidade do produto) | PARSE-V30, PARSE-P04, STATS-06, QUERY-02, UI-07 |
 | RN11 (orçamento) | BUDGET-*, MOOD-*, UI-08 |
 | RN12 (períodos) | STATS-01–03 |
 | RN13 (local) | PLACE-* |
@@ -328,6 +349,7 @@ Uma história (US) só está pronta quando:
 | RN15 (preço por medida) | STATS-07–08 |
 | RN16 (centavos) | MONEY-*, PARSE-P03 |
 | RF06 (editar pela linha) | PARSE-P01, UI-04 |
+| RF08–RF10 (buscar, filtrar, ordenar) | QUERY-*, UI-07 |
 | RNF01 (offline) | MAN-01, MAN-02 |
 | RNF02 (i18n) | I18N-*, UI-12, MAN-08 |
 | RNF07 (segurança) | RULES-* |

@@ -37,7 +37,10 @@
     "noPlace": "Sem local",
     "openPanel": "Abrir painel da compra",
     "search": "Buscar itens",
+    "searchPlaceholder": "Buscar na lista",
+    "closeSearch": "Fechar busca",
     "sort": "Filtrar e ordenar",
+    "sortActive": "Filtrar e ordenar, com filtro ou ordem ativos",
     "status": {
       "planned": "Lista planejada",
       "inProgress": "Compra em andamento",
@@ -60,7 +63,25 @@
   },
   "empty": {
     "noPurchase": "Digite o primeiro item ou inicie uma compra",
-    "noItems": "Lista vazia. Digite um item no campo abaixo"
+    "noItems": "Lista vazia. Digite um item no campo abaixo",
+    "noResults": "Nenhum item encontrado"
+  },
+  "filterSort": {
+    "title": "Filtrar e ordenar",
+    "filterTitle": "Mostrar",
+    "sortTitle": "Ordenar por",
+    "reset": "Voltar ao padrão",
+    "filters": {
+      "all": "Todos",
+      "unpriced": "Sem preço",
+      "discounted": "Com desconto"
+    },
+    "sorts": {
+      "position": "Inserção",
+      "name": "Nome",
+      "price": "Preço",
+      "total": "Total"
+    }
   },
   "totalBlock": {
     "noBudget": "Sem orçamento · definir",
