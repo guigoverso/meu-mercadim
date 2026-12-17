@@ -37,6 +37,15 @@ Classic list apps make you open a form and fill several fields per item, which i
 
 Every technical choice is recorded as an [Architecture Decision Record](docs/adr/README.md).
 
+## Firebase setup
+
+1. In the Firebase console (project `meu-mercadim`), enable **Anonymous** sign-in and create the Firestore database.
+2. Download `google-services.json` for the Android app `com.meumercadim.app` into the repository root. It is git-ignored.
+3. Build the development build: `npx expo prebuild --platform android --clean`, then `npx expo run:android`.
+4. Security rules: `npm run test:rules` runs the tests on the emulator (needs Java 11+). `npx firebase login`, then `npm run deploy:rules`, publishes the rules and indexes.
+
+The data-layer API for screens is described in [`src/data/README.md`](src/data/README.md).
+
 ## Documentation
 
 The product and engineering documentation is written in **Portuguese**:

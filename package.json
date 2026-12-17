@@ -9,6 +9,7 @@
     "@shopify/flash-list": "~2.3.2",
     "@shopify/react-native-skia": "2.14.0",
     "expo": "~58.1.4",
+    "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
     "expo-dev-client": "~58.0.23",
@@ -38,6 +39,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
@@ -45,6 +47,8 @@
     "eslint-config-expo": "^58.0.4",
     "eslint-config-prettier": "^10.2.0",
     "fast-check": "^4.11.1",
+    "firebase": "^13.3.0",
+    "firebase-tools": "^16.0.1",
     "jest": "^30.5.2",
     "jest-expo": "^58.0.17",
     "prettier": "^3.10.3",
@@ -58,14 +62,17 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "jest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-meu-mercadim \"jest --config jest.rules.config.js\"",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes --project meu-mercadim"
   },
   "private": true,
   "jest": {
     "preset": "jest-expo",
     "testPathIgnorePatterns": [
       "/node_modules/",
-      "/docs/"
+      "/docs/",
+      "\\.rules\\.test\\.ts$"
     ],
     "collectCoverageFrom": [
       "src/**/*.{ts,tsx}",

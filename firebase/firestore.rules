@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Second barrier behind the domain (docs/08-arquitetura.md §6): ownership, types and allowed
+// values. Business flow (e.g. one purchase in progress, RN14) stays in the domain.
+// Tests: firebase/firestore.rules.test.ts (RULES-01..07, docs/09-plano-de-testes.md §4).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isNullableString(value) {
+      return value == null || value is string;
+    }
+
+    function isNullableTimestamp(value) {
+      return value == null || value is timestamp;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && (!('preferences' in request.resource.data)
+            || request.resource.data.preferences is map);
+
+      match /places/{placeId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.addressStatus in ['none', 'pending', 'resolved']
+          && isNullableString(request.resource.data.address)
+          && (request.resource.data.coordinates == null
+              || request.resource.data.coordinates is map);
+      }
+
+      match /purchases/{purchaseId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.status in ['planned', 'inProgress', 'completed']
+          && request.resource.data.budgetAlertLevel in ['none', 'warning', 'exceeded']
+          && (request.resource.data.budgetCents == null
+              || (request.resource.data.budgetCents is int
+                  && request.resource.data.budgetCents > 0))
+          && isNullableString(request.resource.data.placeId)
+          && request.resource.data.items is map
+          && request.resource.data.createdAt is timestamp
+          && isNullableTimestamp(request.resource.data.startedAt)
+          && isNullableTimestamp(request.resource.data.completedAt);
+      }
+    }
+  }
+}
