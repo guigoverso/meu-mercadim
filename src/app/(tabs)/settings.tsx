@@ -1,5 +1,3 @@
-import { Placeholder } from '@/features/placeholder';
+import { SettingsScreen } from '@/features/settings/settings-screen';
 
-export default function SettingsScreen() {
-  return <Placeholder name="T13 Settings" />;
-}
+export default SettingsScreen;

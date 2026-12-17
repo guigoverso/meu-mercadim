@@ -1,0 +1,12 @@
+{
+  "title": "Ajustes",
+  "language": {
+    "title": "Idioma",
+    "system": "Idioma do sistema",
+    "systemHint": "Agora: {{language}}",
+    "names": {
+      "pt-BR": "Português (Brasil)",
+      "en": "English"
+    }
+  }
+}

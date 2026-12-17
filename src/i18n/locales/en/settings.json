@@ -1,0 +1,12 @@
+{
+  "title": "Settings",
+  "language": {
+    "title": "Language",
+    "system": "System language",
+    "systemHint": "Currently {{language}}",
+    "names": {
+      "pt-BR": "Português (Brasil)",
+      "en": "English"
+    }
+  }
+}
