@@ -72,9 +72,13 @@
   "jest": {
     "preset": "jest-expo",
     "testTimeout": 20000,
+    "modulePathIgnorePatterns": [
+      "<rootDir>/.claude/"
+    ],
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/docs/",
+      "/\\.claude/",
       "\\.rules\\.test\\.ts$"
     ],
     "collectCoverageFrom": [

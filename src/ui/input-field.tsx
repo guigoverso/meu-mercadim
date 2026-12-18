@@ -1,6 +1,12 @@
 import { TriangleAlert } from 'lucide-react-native';
-import { useState, type ReactNode } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { useState, type ReactNode, type Ref } from 'react';
+import {
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputInstance,
+  type TextInputProps,
+} from 'react-native';
 
 import { AppText } from './app-text';
 import { colors, layout, MAX_FONT_SCALE, radii, spacing, stateColors, typography } from './tokens';
@@ -14,6 +20,8 @@ export type InputFieldProps = Omit<TextInputProps, 'style'> & {
   hint?: string;
   /** Slot on the right, e.g. a send `IconButton`. */
   trailing?: ReactNode;
+  /** Reaches the inner `TextInput`, e.g. to focus it. */
+  ref?: Ref<TextInputInstance>;
   testID?: string;
 };
 

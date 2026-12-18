@@ -25,6 +25,13 @@
     "send": "Adicionar item",
     "help": "Ajuda da sintaxe",
     "patternHint": "Padrão: {{pattern}}",
+    "editing": "Editando {{name}}",
+    "cancelEdit": "Cancelar edição",
+    "discard": {
+      "title": "Descartar texto não salvo?",
+      "message": "O que está no campo será apagado para editar o item.",
+      "confirm": "Descartar"
+    },
     "saveFailed": "Não consegui salvar o item. Tente de novo",
     "warningActions": {
       "fix": "Corrigir",
@@ -60,6 +67,7 @@
       "dealReason": "em promoção: {{reason}}",
       "originalPrice": "preço original {{price}}"
     },
+    "edit": "Editar",
     "delete": "Excluir",
     "removed": "Item removido",
     "undo": "Desfazer"
