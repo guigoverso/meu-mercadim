@@ -324,16 +324,30 @@ Passos que se mostraram necessários para o *development build* local:
 | Kotlin | 2.4.0, exigido pelo React Native Firebase; definido no `app.config.ts` via `expo-build-properties` |
 | Metro | `metro.config.js` ignora `.claude/` (worktrees das sessões paralelas, cada uma com o próprio `node_modules`), `android/`, `ios/` e `docs/`; sem isso o Metro trava indexando |
 | Onde compilar | Pela pasta principal do repositório. Worktrees ficam em caminhos mais fundos; com o CMake novo devem funcionar, mas não foram testadas |
+| Variante | O build local é sempre o **Mercadim Dev** (`com.meumercadim.app.dev`, ADR 0010) |
+| Aparelho | Celular pelo USB (arm64-v8a). O emulador (x86_64) só se o celular não estiver disponível: ele consome muita memória |
 
 Comandos (Git Bash), a partir da raiz:
 
 ```bash
 npx expo prebuild --platform android --clean
 printf 'sdk.dir=%s\ncmake.dir=%s\\cmake\\3.31.6\n' "$SDK" "$SDK" > android/local.properties   # SDK com barras duplas
-(cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=x86_64)
+(cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a)   # x86_64 no emulador
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 npx expo start --dev-client
+adb reverse tcp:8081 tcp:8081
+adb shell am start -a android.intent.action.VIEW -d "meumercadim-dev://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081" com.meumercadim.app.dev
 ```
+
+### 8.2 Versão de uso (release)
+
+Gerada no EAS e entregue pelo Firebase App Distribution (ADR 0010):
+
+```bash
+npm run distribute -- "O que mudou nesta versão"
+```
+
+Pré-requisitos, uma vez: `npx eas-cli login`, `npx firebase login`, a variável de arquivo `GOOGLE_SERVICES_JSON` no ambiente `production` do EAS e o grupo de testadores `owner` no App Distribution.
 
 ---
 
