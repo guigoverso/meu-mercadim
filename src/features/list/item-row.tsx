@@ -1,5 +1,5 @@
 import { Tag } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { PurchaseItem } from '@/domain/types';
 import { useLanguage, useTranslation } from '@/i18n';
@@ -16,15 +16,18 @@ type ItemRowProps = {
   item: PurchaseItem;
   /** UC03: swipe right to left, the revealed area or the "Excluir" accessibility action. */
   onRemove: (itemId: string) => void;
+  /** UC02: tap the row (or the "Editar" accessibility action) to edit it in the entry field. */
+  onEdit: (item: PurchaseItem) => void;
 };
 
 /** One item of the list (T02, design §7): name and total, then quantity × price · size. */
-export function ItemRow({ item, onRemove }: ItemRowProps) {
+export function ItemRow({ item, onRemove, onEdit }: ItemRowProps) {
   const { t } = useTranslation('list');
   const lang = useLanguage();
   const text = itemText(item, t, lang);
 
   const remove = () => onRemove(item.id);
+  const edit = () => onEdit(item);
 
   return (
     <SwipeToDelete
@@ -32,13 +35,19 @@ export function ItemRow({ item, onRemove }: ItemRowProps) {
       deleteLabel={t('item.delete')}
       testID={`item-${item.id}-swipe`}
     >
-      <View
-        style={styles.row}
-        accessible
+      <Pressable
+        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+        onPress={edit}
+        accessibilityRole="button"
         accessibilityLabel={text.accessibilityLabel}
+        accessibilityHint={t('item.edit')}
         // Gestures have an alternative (design §14).
-        accessibilityActions={[{ name: 'delete', label: t('item.delete') }]}
+        accessibilityActions={[
+          { name: 'activate', label: t('item.edit') },
+          { name: 'delete', label: t('item.delete') },
+        ]}
         onAccessibilityAction={(event) => {
+          if (event.nativeEvent.actionName === 'activate') edit();
           if (event.nativeEvent.actionName === 'delete') remove();
         }}
         testID={`item-${item.id}`}
@@ -65,7 +74,7 @@ export function ItemRow({ item, onRemove }: ItemRowProps) {
             {text.total}
           </AppText>
         )}
-      </View>
+      </Pressable>
     </SwipeToDelete>
   );
 }
@@ -81,6 +90,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border,
   },
+  pressed: { backgroundColor: colors.surfaceMuted },
   main: { flex: 1, gap: spacing.xs / 2 },
   nameLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   name: { flexShrink: 1 },

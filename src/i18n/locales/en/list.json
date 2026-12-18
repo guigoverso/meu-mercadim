@@ -25,6 +25,13 @@
     "send": "Add item",
     "help": "Syntax help",
     "patternHint": "Pattern: {{pattern}}",
+    "editing": "Editing {{name}}",
+    "cancelEdit": "Cancel editing",
+    "discard": {
+      "title": "Discard unsaved text?",
+      "message": "What is in the field will be erased so you can edit the item.",
+      "confirm": "Discard"
+    },
     "saveFailed": "I couldn't save the item. Try again",
     "warningActions": {
       "fix": "Fix it",
@@ -60,6 +67,7 @@
       "dealReason": "on sale: {{reason}}",
       "originalPrice": "original price {{price}}"
     },
+    "edit": "Edit",
     "delete": "Delete",
     "removed": "Item removed",
     "undo": "Undo"

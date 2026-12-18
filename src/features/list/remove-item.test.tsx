@@ -167,7 +167,7 @@ describe('US05 · delete item with undo', () => {
   it('UI-06: the "Excluir" accessibility action removes the item (gesture alternative)', async () => {
     await renderScreen([purchaseWithItems()]);
     const row = screen.getByTestId('item-leite');
-    expect(row.props.accessibilityActions).toEqual([{ name: 'delete', label: 'Excluir' }]);
+    expect(row.props.accessibilityActions).toContainEqual({ name: 'delete', label: 'Excluir' });
 
     await fireEvent(row, 'accessibilityAction', { nativeEvent: { actionName: 'delete' } });
 

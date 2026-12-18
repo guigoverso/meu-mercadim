@@ -22,10 +22,17 @@ type ItemListProps = {
   unpricedCount: number;
   /** UC03: delete an item (undo is handled by the screen). */
   onRemoveItem: (itemId: string) => void;
+  onEditItem: (item: PurchaseItem) => void;
 };
 
 /** The scrolling part of T02: only the list scrolls, everything else stays fixed (design §13). */
-export function ItemList({ items, hasPurchase, unpricedCount, onRemoveItem }: ItemListProps) {
+export function ItemList({
+  items,
+  hasPurchase,
+  unpricedCount,
+  onRemoveItem,
+  onEditItem,
+}: ItemListProps) {
   const { t } = useTranslation('list');
   const search = useItemQueryStore((state) => state.search);
   const filter = useItemQueryStore((state) => state.filter);
@@ -44,7 +51,7 @@ export function ItemList({ items, hasPurchase, unpricedCount, onRemoveItem }: It
     <FlashList
       data={shown}
       keyExtractor={(item) => item.id}
-      renderItem={({ item }) => <ItemRow item={item} onRemove={onRemoveItem} />}
+      renderItem={({ item }) => <ItemRow item={item} onRemove={onRemoveItem} onEdit={onEditItem} />}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={shown.length === 0 ? styles.emptyContainer : undefined}
       ListEmptyComponent={
