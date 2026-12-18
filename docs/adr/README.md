@@ -15,6 +15,7 @@ Cada ADR registra **uma** decisão técnica: o contexto, as opções avaliadas, 
 | [0007](0007-icones.md) | Ícones: Lucide | Aceito |
 | [0008](0008-login-anonimo-na-fase-1.md) | Firebase desde a Fase 1, com login anônimo | Aceito |
 | [0009](0009-ferramentas-de-teste.md) | Ferramentas de teste: Jest, fast-check, Testing Library, emulador do Firebase, Maestro | Aceito |
+| [0010](0010-variantes-e-distribuicao.md) | Variantes dev/produção; release no EAS e entrega pelo Firebase App Distribution | Aceito |
 
 **Próximos ADRs previstos:**
 - Biblioteca de gráficos (Fase 4).

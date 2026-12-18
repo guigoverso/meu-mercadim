@@ -40,7 +40,7 @@ Every technical choice is recorded as an [Architecture Decision Record](docs/adr
 ## Firebase setup
 
 1. In the Firebase console (project `meu-mercadim`), enable **Anonymous** sign-in and create the Firestore database.
-2. Download `google-services.json` for the Android app `com.meumercadim.app` into the repository root. It is git-ignored.
+2. Download `google-services.json` from the Firebase project (it covers both `com.meumercadim.app` and the development variant `com.meumercadim.app.dev`) into the repository root. It is git-ignored.
 3. Build the development build: `npx expo prebuild --platform android --clean`, then `npx expo run:android`.
 4. Security rules: `npm run test:rules` runs the tests on the emulator (needs Java 11+). `npx firebase login`, then `npm run deploy:rules`, publishes the rules and indexes.
 
